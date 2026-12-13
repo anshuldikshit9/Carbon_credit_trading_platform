@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarbonX · Base Sepolia</title>
+<style>body{background:#09221e;color:#edfff8;max-width:760px;margin:8vh auto;padding:20px;font:17px/1.6 system-ui}h1{line-height:1.1}button{font:inherit;background:#9cf1b8;color:#09221e;padding:12px 18px;border:0;border-radius:8px;cursor:pointer;margin:6px 8px 6px 0}button:disabled{opacity:.55}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#061714;border-radius:8px;font-size:14px}strong{color:#9cf1b8}</style>
+<strong>CARBONX / TESTNET</strong><h1>Deploy to Base Sepolia</h1>
+<p>Use a separate test wallet with free Base Sepolia ETH. Each button requests one contract creation. Your connected wallet becomes the owner. Never enter a seed phrase here.</p>
+<button id="connect">Connect MetaMask</button><p id="wallet"></p><div id="actions"></div>
+<p id="status" role="status"></p><h2>Frontend variables</h2><pre id="config">Connect to show verified addresses.</pre>
+<script src="/ethers.js"></script><script>
+const el=id=>document.getElementById(id);
+let provider, signer, address, contracts;
+const keys=['NEXT_PUBLIC_CONTRACT_ADDRESS','NEXT_PUBLIC_ERC20_ADDRESS'];
+const addresses=['',''];
+const info=msg=>el('status').textContent=msg;
+const chain='0x14a34';
+const rpc='https://sepolia.base.org';
+function show(){
+  el('config').textContent=['NEXT_PUBLIC_CHAIN_ID=84532','NEXT_PUBLIC_RPC_URL='+rpc,...keys.map((k,i)=>k+'='+addresses[i])].join('\n');
+}
+async function verified(i,hash){
+  const receipt=await provider.getTransactionReceipt(hash);
+  if(!receipt)throw Error('Still pending. Wait and reconnect to check this transaction.');
+  if(receipt.status!==1){localStorage.removeItem(contracts[i].key);throw Error('Transaction failed. Reconnect to retry.');}
+  if(receipt.from.toLowerCase()!==address.toLowerCase() || !receipt.contractAddress ||
+    await provider.getCode(receipt.contractAddress)!==contracts[i].runtime)throw Error('Contract verification failed.');
+  const owner=await new ethers.Contract(receipt.contractAddress,['function owner() view returns(address)'],provider).owner();
+  if(owner!==address)throw Error('Owner mismatch');
+  addresses[i]=receipt.contractAddress;show();
+}
+async function connect(){
+  if(!window.ethereum)throw Error('Install or enable MetaMask in this browser.');
+  await ethereum.request({method:'eth_requestAccounts'});
+  if(await ethereum.request({method:'eth_chainId'})!==chain){
+    try{await ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:chain}]});}
+    catch(e){if(e.code!==4902)throw e;
+      await ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:chain,chainName:'Base Sepolia',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:[rpc],blockExplorerUrls:['https://sepolia.basescan.org']}]});}
+  }
+  provider=new ethers.BrowserProvider(ethereum);
+  if((await provider.getNetwork()).chainId!==84532n)throw Error('Select Base Sepolia and reconnect.');
+  signer=await provider.getSigner(); address=await signer.getAddress();
+  el('wallet').textContent=address+' · '+ethers.formatEther(await provider.getBalance(address))+' test ETH';
+  contracts=await (await fetch('/contracts.json')).json();
+  el('actions').replaceChildren();show();
+  for(const [i,c] of contracts.entries()){
+    c.key='carbonx:84532:'+address+':'+ethers.keccak256(c.bytecode);
+    const hash=localStorage.getItem(c.key);
+    if(hash){await verified(i,hash);continue;}
+    const button=document.createElement('button');button.textContent='Deploy '+c.name;
+    el('actions').append(button);
+    button.onclick=async()=>{
+      button.disabled=true;
+      try{
+        if(await ethereum.request({method:'eth_chainId'})!==chain)throw Error('Wrong chain');
+        const tx=await signer.sendTransaction({data:c.bytecode,chainId:84532n,value:0n});
+        localStorage.setItem(c.key,tx.hash);info('Confirming '+tx.hash);
+        await tx.wait();await verified(i,tx.hash);button.remove();info(c.name+' verified');
+      }catch(e){info(e.shortMessage||e.message);button.disabled=!!localStorage.getItem(c.key);}
+    };
+  }
+}
+el('connect').onclick=()=>connect().catch(e=>info(e.shortMessage||e.message));
+if(window.ethereum?.on)for(const event of ['chainChanged','accountsChanged'])ethereum.on(event,()=>location.reload());
+</script></html>

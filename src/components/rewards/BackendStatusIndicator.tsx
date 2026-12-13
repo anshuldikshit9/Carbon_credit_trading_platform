@@ -14,7 +14,7 @@ export default function BackendStatusIndicator() {
         
         // Use environment variable or fallback to localhost for development
         // Remove trailing slash to prevent double slashes
-        const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000").replace(/\/$/, "");
+        const backendUrl = (process.env.NEXT_PUBLIC_API_BASE || process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000").replace(/\/$/, "");
         const response = await fetch(`${backendUrl}/`, {
           method: "GET",
           signal: controller.signal,

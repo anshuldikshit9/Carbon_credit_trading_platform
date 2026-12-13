@@ -21,7 +21,7 @@ const ROADMAP_ITEMS: RoadmapItem[] = [
     status: 'completed',
     quarter: 'Q4 2024',
     category: 'ai-tools',
-    features: ['Gemini AI Integration', 'Industry-specific calculations', 'Downloadable reports', 'Real-time analysis']
+    features: ['Groq AI Integration', 'Industry-specific calculations', 'Downloadable reports', 'Real-time analysis']
   },
   {
     id: '2',

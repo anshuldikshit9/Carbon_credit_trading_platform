@@ -1,44 +1,32 @@
-// Smart Contract Configuration for CarbonX Marketplace
-// Auto-generated deployment configuration
-
-export const CONTRACTS = {
-  // ERC1155 Multi-token contract for unique carbon credit projects
-  CarbonCreditToken: {
-    address: "0x5FbDB2315678afecb367f032d93F642f64180aa3",
-    abi: [] // ABI will be loaded dynamically from artifacts
-  },
-  
-  // ERC20 Fungible token for DeFi integration
-  CarbonXToken: {
-    address: "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512", 
-    abi: [] // ABI will be loaded dynamically from artifacts
-  }
-};
+import { BrowserProvider, Eip1193Provider, isAddress } from 'ethers';
 
 export const NETWORK_CONFIG = {
-  chainId: 31337,
-  name: "localhost",
-  rpcUrl: "http://127.0.0.1:8545",
-  blockExplorer: null
+  chainId: Number(process.env.NEXT_PUBLIC_CHAIN_ID || 31337),
+  rpcUrl: process.env.NEXT_PUBLIC_RPC_URL || 'http://127.0.0.1:8545',
+};
+export const CONTRACTS = {
+  CarbonCreditToken: { address: process.env.NEXT_PUBLIC_CONTRACT_ADDRESS || '' },
+  CarbonXToken: { address: process.env.NEXT_PUBLIC_ERC20_ADDRESS || '' },
 };
 
-export const DEPLOYMENT_INFO = {
-  deployer: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-  deploymentTime: "2025-09-06T17:07:49.266Z",
-  network: "localhost"
-};
-
-// Test accounts from Hardhat local node
-export const TEST_ACCOUNTS = [
-  {
-    address: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-    privateKey: "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",
-    balance: "10000 ETH"
-  },
-  {
-    address: "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-    privateKey: "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d",
-    balance: "10000 ETH"
+export async function connectCredits(wallet: Eip1193Provider, interactive = false) {
+  const { chainId, rpcUrl } = NETWORK_CONFIG;
+  const address = CONTRACTS.CarbonCreditToken.address;
+  if (!isAddress(address) || !Number.isSafeInteger(chainId) || chainId <= 0) throw new Error('Invalid CarbonX network configuration.');
+  const hex = '0x' + chainId.toString(16);
+  if (interactive && Number(await wallet.request({ method: 'eth_chainId' })) !== chainId) {
+    try {
+      await wallet.request({method:'wallet_switchEthereumChain', params:[{chainId:hex}]});
+    } catch (error: any) {
+      if (error.code !== 4902 || chainId !== 31337) throw error;
+      await wallet.request({method:'wallet_addEthereumChain', params:[{
+        chainId:hex, chainName:'CarbonX Hardhat', rpcUrls:[rpcUrl],
+        nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},
+      }]});
+    }
   }
-  // Additional accounts available in Hardhat output above
-];
+  const provider = new BrowserProvider(wallet);
+  if (Number((await provider.getNetwork()).chainId) !== chainId) throw new Error('Switch wallet to chain ' + chainId);
+  if (await provider.getCode(address) === '0x') throw new Error('CarbonCreditToken is missing on chain ' + chainId);
+  return provider;
+}

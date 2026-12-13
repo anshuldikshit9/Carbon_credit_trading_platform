@@ -27,6 +27,12 @@ out/
 build
 
 # Environment files
+**/.env*
+**/venv/
+**/.venv/
+**/node_modules/
+backend/ml/models/
+backend/ml/data/
 .env*
 !.env.example
 

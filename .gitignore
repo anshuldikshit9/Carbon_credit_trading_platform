@@ -58,6 +58,11 @@ start-*.bat
 next-env.d.ts
 
 # Python cache (for backend)
+.env
+venv/
+.venv/
+backend/ml/models/
+backend/ml/data/
 __pycache__/
 *.py[cod]
 *$py.class

@@ -1,15 +1,15 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import Groq from 'groq-sdk';
 import { NextRequest, NextResponse } from 'next/server';
 
 // Try different possible environment variable names
-const API_KEY = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY || '';
+const API_KEY = process.env.GROQ_API_KEY || '';
 
 if (!API_KEY) {
-  console.warn('Warning: No Gemini API key found. Chatbot will use fallback responses.');
+  console.warn('Warning: No Groq API key found. Chatbot will use fallback responses.');
 }
 
-// Lazy initialize the Gemini client to avoid side-effects at module load time
-let genAI: any = null;
+// Lazy initialize the Groq client to avoid side-effects at module load time
+let groqClient: Groq | null = null;
 
 const CARBONX_KNOWLEDGE_BASE = `
 CarbonX Platform Knowledge Base:
@@ -29,7 +29,7 @@ TECHNOLOGY STACK:
 - Built on Ethereum blockchain with smart contracts
 - Uses Next.js 14, React 18, TypeScript
 - Tailwind CSS for styling
-- Google Generative AI (Gemini) for AI features
+- Groq AI (LLaMA) for AI features
 - MetaMask wallet integration
 - ThirdWeb for Web3 connectivity
 
@@ -63,16 +63,10 @@ GETTING STARTED:
 2. Connect your wallet (MetaMask recommended)
 3. Use AI tools to calculate your carbon footprint
 4. Start trading carbon credits or tracking sustainability metrics
-
-DEVELOPER:
-Created by Akshit Tiwari (@AkshitTiwarii)
-GitHub: https://github.com/AkshitTiwarii
-LinkedIn: https://www.linkedin.com/in/akshit-tiwarii/
-Email: akshittiwari29@gmail.com
 `;
 
 // Fallback responses for common questions when AI is unavailable
-const FALLBACK_RESPONSES = {
+const FALLBACK_RESPONSES: Record<string, string> = {
   'what is carbonx': 'CarbonX is a comprehensive platform for carbon credit trading, sustainability tracking, and environmental impact management. We provide AI-powered tools to help calculate, track, and offset your carbon footprint.',
   'ai tools': 'CarbonX offers several AI-powered tools: AI Carbon Calculator for emission analysis, AI Plastic Footprint calculator for waste tracking, and Sustainable Event Planner for eco-friendly event management.',
   'carbon calculator': 'Our AI Carbon Calculator provides instant carbon footprint analysis using machine learning models trained on environmental data. It offers emission calculations and credit recommendations.',
@@ -85,8 +79,7 @@ const FALLBACK_RESPONSES = {
   'blockchain': 'CarbonX is built on Ethereum with smart contracts for secure, transparent carbon credit transactions. We also integrate with other EVM-compatible networks.',
   'cryptocurrency': 'Our platform integrates with major crypto platforms to track carbon-related cryptocurrency investments, green tokens, and environmental blockchain projects.',
   'sustainable alternatives': 'We recommend eco-friendly alternatives across various categories including renewable energy, sustainable transportation, green products, and carbon-neutral services.',
-  'developer': 'CarbonX is created by Akshit Tiwari. You can reach out via GitHub: https://github.com/AkshitTiwarii, LinkedIn: https://www.linkedin.com/in/akshit-tiwarii/, or email: akshittiwari29@gmail.com',
-  'technology': 'CarbonX is built with Next.js 14, React 18, TypeScript, Tailwind CSS, Google Generative AI (Gemini), MetaMask integration, and ThirdWeb for Web3 connectivity.',
+  'technology': 'CarbonX is built with Next.js 14, React 18, TypeScript, Tailwind CSS, Groq AI (LLaMA), MetaMask integration, and ThirdWeb for Web3 connectivity.',
   'help': 'I can help you with questions about CarbonX features, AI tools, carbon trading, portfolio management, security, getting started, and sustainability features. What would you like to know?'
 };
 
@@ -128,19 +121,18 @@ export async function POST(request: NextRequest) {
       console.log('carbonx-chat: API_KEY present?', !!API_KEY);
     } catch {}
 
-    // Lazy-init the Gemini client for this request if an API key exists
-    if (genAI === null && API_KEY) {
+    // Lazy-init the Groq client for this request if an API key exists
+    if (groqClient === null && API_KEY) {
       try {
-        genAI = new GoogleGenerativeAI(API_KEY);
-        console.log('carbonx-chat: genAI initialized');
+        groqClient = new Groq({ apiKey: API_KEY });
+        console.log('carbonx-chat: Groq client initialized');
       } catch (initErr) {
-        // initErr may be unknown - cast to any for safe message access
-        console.error('carbonx-chat: genAI initialization error', (initErr as any)?.message || initErr);
+        console.error('carbonx-chat: Groq client initialization error', (initErr as any)?.message || initErr);
       }
     }
 
-    // If no API key or genAI is not available, use fallback responses
-    if (!genAI || !API_KEY) {
+    // If no API key or client is not available, use fallback responses
+    if (!groqClient || !API_KEY) {
       console.log('carbonx-chat: Using fallback response - no API key available or init failed');
       const fallbackResponse = getFallbackResponse(message);
       return NextResponse.json({ 
@@ -150,11 +142,6 @@ export async function POST(request: NextRequest) {
     }
 
     try {
-      // Try a list of candidate models first, then fall back to discovering models via ListModels
-      const candidateModels = ['gemini-1.5-flash-latest', 'gemini-1.0', 'text-bison-001'];
-      let selectedModelInstance: any = null;
-      let result: any = null;
-
       const prompt = `
 You are a helpful AI assistant for CarbonX, a carbon credit trading and sustainability platform. You should answer questions based on the following knowledge base and be helpful, informative, and professional.
 
@@ -176,75 +163,23 @@ Instructions:
 Please provide a helpful response:
 `;
 
-      for (const candidate of candidateModels) {
-        try {
-          selectedModelInstance = genAI.getGenerativeModel({ model: candidate });
-          console.log('carbonx-chat: attempting model', candidate);
-          result = await selectedModelInstance.generateContent(prompt);
-          const upstreamStatus = result?.response?.status ?? result?.status;
-          if (typeof upstreamStatus === 'number' && upstreamStatus >= 400) {
-            console.warn('carbonx-chat: model', candidate, 'returned status', upstreamStatus);
-            if (upstreamStatus === 404) continue;
-            continue;
-          }
-          console.log('carbonx-chat: model selected', candidate);
-          break;
-        } catch (mErr) {
-          console.warn('carbonx-chat: model', candidate, 'failed:', (mErr as any)?.message || mErr);
-          result = null;
-          continue;
-        }
-      }
+      const chatCompletion = await groqClient.chat.completions.create({
+        messages: [
+          { role: 'system', content: 'You are a helpful AI assistant for CarbonX, a carbon credit trading and sustainability platform.' },
+          { role: 'user', content: prompt }
+        ],
+        model: 'qwen/qwen3.8-27b',
+        temperature: 0.7,
+        max_tokens: 1024,
+      });
 
-      // If none of the candidates worked, try listing models the API key can access
-      if (!result) {
-        try {
-          const apiKey = process.env.GEMINI_API_KEY || API_KEY || '';
-          const listUrl = `https://generativelanguage.googleapis.com/v1/models?key=${encodeURIComponent(apiKey || '')}`;
-          const listResp = await fetch(listUrl);
-          if (listResp.ok) {
-            const listJson = await listResp.json();
-            const remoteModels: string[] = (listJson?.models || [])
-              .map((m: any) => String(m?.name || ''))
-              .filter(Boolean)
-              .map((n: string) => n.replace(/^models\//, ''));
-            console.log('carbonx-chat: discovered models from ListModels:', remoteModels.join(', '));
-            for (const remote of remoteModels) {
-              if (candidateModels.includes(remote)) continue;
-              try {
-                selectedModelInstance = genAI.getGenerativeModel({ model: remote });
-                console.log('carbonx-chat: attempting discovered model', remote);
-                const r = await selectedModelInstance.generateContent(prompt);
-                const upstreamStatus = r?.response?.status ?? r?.status;
-                if (typeof upstreamStatus === 'number' && upstreamStatus >= 400) {
-                  console.warn('carbonx-chat: discovered model', remote, 'returned status', upstreamStatus);
-                  continue;
-                }
-                result = r;
-                console.log('carbonx-chat: discovered model selected', remote);
-                break;
-              } catch (dmErr) {
-                console.warn('carbonx-chat: discovered model', remote, 'failed:', (dmErr as any)?.message || dmErr);
-                continue;
-              }
-            }
-          } else {
-            console.warn('carbonx-chat: ListModels request failed with status', listResp.status);
-          }
-        } catch (listErr) {
-          console.warn('carbonx-chat: ListModels error:', (listErr as any)?.message || listErr);
-        }
-      }
+      const responseText = chatCompletion.choices?.[0]?.message?.content || '';
 
-      if (!result) {
-        console.log('carbonx-chat: no working model found, using fallback');
+      if (!responseText) {
+        console.log('carbonx-chat: empty response from Groq, using fallback');
         const fallbackResponse = getFallbackResponse(message);
         return NextResponse.json({ response: fallbackResponse, mode: 'fallback' });
       }
-
-      const responseText = typeof result?.response?.text === 'function'
-        ? await result.response.text()
-        : String(result);
 
       return NextResponse.json({ response: responseText, mode: 'ai' });
 

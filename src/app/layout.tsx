@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+
 import "./globals.css";
 import { ThirdwebProvider } from "thirdweb/react";
 import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
 import WelcomeModal from "../components/WelcomeModal";
 
-const inter = Inter({ subsets: ["latin"] });
+
 
 export const metadata: Metadata = {
   title: "CarbonX | AI + Web3 Carbon Credit Exchange",
@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body className="font-sans">
         <ThirdwebProvider>
 
           <WelcomeModal />

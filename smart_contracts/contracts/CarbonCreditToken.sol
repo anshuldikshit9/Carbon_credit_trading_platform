@@ -43,6 +43,7 @@ contract CarbonCreditToken is ERC1155, Ownable, ReentrancyGuard {
     // Storage
     mapping(uint256 => CarbonProject) public projects;
     mapping(uint256 => Listing) public listings;
+    mapping(uint256 => uint256) public issuedTonnes;
     mapping(address => bool) public authorizedIssuers;
     
     // Events
@@ -95,6 +96,7 @@ contract CarbonCreditToken is ERC1155, Ownable, ReentrancyGuard {
     modifier validProject(uint256 tokenId) {
         require(tokenId > 0 && tokenId <= _currentTokenId, "Invalid project");
         require(projects[tokenId].isActive, "Project not active");
+        require(block.timestamp < projects[tokenId].expiryDate, "Project expired");
         _;
     }
 
@@ -158,6 +160,8 @@ contract CarbonCreditToken is ERC1155, Ownable, ReentrancyGuard {
         require(amount > 0, "Amount must be > 0");
         require(projects[tokenId].issuer == msg.sender, "Not project issuer");
         
+        issuedTonnes[tokenId] += amount;
+        require(issuedTonnes[tokenId] <= projects[tokenId].co2Tonnes, "Project capacity exceeded");
         _mint(msg.sender, tokenId, amount, "");
     }
 
@@ -167,11 +171,14 @@ contract CarbonCreditToken is ERC1155, Ownable, ReentrancyGuard {
         address[] memory recipients,
         uint256[] memory amounts
     ) external onlyAuthorizedIssuer validProject(tokenId) {
+        require(projects[tokenId].issuer == msg.sender, "Not project issuer");
         require(recipients.length == amounts.length, "Array length mismatch");
         require(projects[tokenId].issuer == msg.sender, "Not project issuer");
         
         for (uint256 i = 0; i < recipients.length; i++) {
             require(amounts[i] > 0, "Amount must be > 0");
+            issuedTonnes[tokenId] += amounts[i];
+            require(issuedTonnes[tokenId] <= projects[tokenId].co2Tonnes, "Project capacity exceeded");
             _mint(recipients[i], tokenId, amounts[i], "");
         }
     }
@@ -202,7 +209,7 @@ contract CarbonCreditToken is ERC1155, Ownable, ReentrancyGuard {
         return listingId;
     }
 
-    function buyCredits(uint256 listingId) external payable validListing(listingId) nonReentrant {
+    function buyCredits(uint256 listingId) external payable validListing(listingId) validProject(listings[listingId].tokenId) nonReentrant {
         Listing storage listing = listings[listingId];
         uint256 totalPrice = listing.amount * listing.pricePerToken;
         

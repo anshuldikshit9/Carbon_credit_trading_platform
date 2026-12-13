@@ -60,6 +60,11 @@ export default function NavBar() {
 					<Link href="/rewards" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors flex items-center gap-1">
 						🏆 Rewards
 					</Link>
+					<Link href="/price-prediction" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">📈 Predictions</Link>
+					<Link href="/fraud-detection" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">🛡️ Fraud</Link>
+					<Link href="/sustainability" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">🌱 Sustainability</Link>
+					<Link href="/risk-gate" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">⚖️ Risk Gate</Link>
+					<Link href="/audit" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">📋 Audit</Link>
 					<Link href="#how-it-works" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">How it works</Link>
 					<Link href="#why" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">Why CarbonX</Link>
 				</nav>

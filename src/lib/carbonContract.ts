@@ -1,3 +1,4 @@
+import { connectCredits } from '@/config/contracts';
 import { ethers } from 'ethers';
 
 // Smart contract ABI (corrected to match actual contract functions)
@@ -64,7 +65,7 @@ class CarbonCreditContract {
     if (!contractAddress) throw new Error('Contract address not configured');
 
     try {
-      const ethersProvider = new ethers.BrowserProvider(provider);
+      const ethersProvider = await connectCredits(provider, true);
       this.signer = await ethersProvider.getSigner();
       
       console.log('Signer address:', await this.signer.getAddress());
@@ -190,28 +191,20 @@ class CarbonCreditContract {
     return await tx.wait();
   }
 
-  async mintCredits(tokenId: string, amount: string, pricePerTonne: string) {
+  async mintCredits(tokenId: string, amount: string, _pricePerTonne?: string) {
     if (!this.contract) throw new Error('Contract not initialized');
-    
-    const totalPrice = ethers.parseEther((parseFloat(amount) * parseFloat(pricePerTonne)).toString());
-    
-    const tx = await this.contract.mintCredits(tokenId, amount, {
-      value: totalPrice
-    });
-    
-    return await tx.wait();
+    return (await this.contract.mintCredits(tokenId, BigInt(amount))).wait();
   }
 
   async buyCredits(listingId: string, amount: string, pricePerToken: string) {
     if (!this.contract) throw new Error('Contract not initialized');
-    
-    const totalPrice = ethers.parseEther((parseFloat(amount) * parseFloat(pricePerToken)).toString());
-    
-    const tx = await this.contract.buyCredits(listingId, amount, {
-      value: totalPrice
-    });
-    
-    return await tx.wait();
+    const listing = await this.contract.listings(listingId);
+    if (!listing.isActive || listing.amount !== BigInt(amount) ||
+        listing.pricePerToken !== ethers.parseEther(pricePerToken)) {
+      throw new Error('Listing changed. Refresh before buying.');
+    }
+    const value = listing.amount * listing.pricePerToken;
+    return (await this.contract.buyCredits(listingId, { value })).wait();
   }
 }
 

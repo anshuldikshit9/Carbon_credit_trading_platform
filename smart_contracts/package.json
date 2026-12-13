@@ -3,16 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "hardhat compile",
-    "test": "hardhat test",
-    "node": "hardhat node",
-    "deploy": "hardhat run scripts/deploy.ts --network hardhat"
+    "build": "hardhat --config hardhat.config.cjs compile",
+    "test": "hardhat --config hardhat.config.cjs test",
+    "node": "hardhat --config hardhat.config.cjs node --hostname 127.0.0.1",
+    "deploy": "hardhat --config hardhat.config.cjs run --network localhost scripts/local.cjs"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
     "hardhat": "^2.22.5",
     "ts-node": "^10.9.2",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "solc": "0.8.26"
   },
   "dependencies": {
     "@openzeppelin/contracts": "^5.4.0"

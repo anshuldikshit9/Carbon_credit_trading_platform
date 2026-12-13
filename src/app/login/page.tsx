@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { apiPost } from "@/lib/api";
+import { staff } from "@/lib/staff";
 import InAppAuth from "@/components/InAppAuth";
 
 export default function Login() {
@@ -14,9 +14,9 @@ export default function Login() {
     e.preventDefault();
     setStatus("Logging in...");
     try {
-      const res = await apiPost<{ token: string }>("/api/auth/login", { email, password });
-      setStatus("Logged in");
-      // TODO: store token
+      await staff("login", { email, password });
+      setPassword("");
+      window.location.assign("/dashboard");
     } catch (e: any) {
       setStatus(e.message);
     }

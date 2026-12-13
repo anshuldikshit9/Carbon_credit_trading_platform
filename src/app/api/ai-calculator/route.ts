@@ -1,21 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import Groq from 'groq-sdk';
 
 // Don't initialize the client at module load time; initialize per-request to avoid build-time failures
-let genAI: any = null;
+let groqClient: Groq | null = null;
 
 export async function POST(request: NextRequest) {
   try {
-    // Read API key from environment and initialize Gemini client for this request if possible
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (genAI === null) {
-      if (apiKey) genAI = new GoogleGenerativeAI(apiKey);
+    // Read API key from environment and initialize Groq client for this request if possible
+    const apiKey = process.env.GROQ_API_KEY;
+    if (groqClient === null) {
+      if (apiKey) groqClient = new Groq({ apiKey });
     }
 
     // Debugging: log boolean presence of key and whether client was initialized
     try {
-      console.log('ai-calculator: GEMINI_API_KEY present?', !!process.env.GEMINI_API_KEY);
-      console.log('ai-calculator: genAI initialized?', !!genAI);
+      console.log('ai-calculator: GROQ_API_KEY present?', !!process.env.GROQ_API_KEY);
+      console.log('ai-calculator: groqClient initialized?', !!groqClient);
     } catch (e) {
       // swallow logging errors
     }
@@ -29,8 +29,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Use AI to analyze and calculate everything (if genAI available)
-    if (!genAI) {
+    // Use AI to analyze and calculate everything (if groqClient available)
+    if (!groqClient) {
       // No API key available — return a helpful fallback sample calculation
       return NextResponse.json({
         success: true,
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
           industry: "General Business",
           subIndustry: "Service Sector",
           region: "Global",
-          analysisNotes: "Fallback demo calculation — GEMINI_API_KEY not configured in environment.",
+          analysisNotes: "Fallback demo calculation — GROQ_API_KEY not configured in environment.",
           totalEmissions: 150,
           scope1: 30,
           scope2: 50,
@@ -48,20 +48,9 @@ export async function POST(request: NextRequest) {
           confidence: 0.6,
           calculationMethod: "Fallback sample calculation",
         },
-        message: "AI service not configured. Showing sample calculation. Set GEMINI_API_KEY to enable AI-powered analysis."
+        message: "AI service not configured. Showing sample calculation. Set GROQ_API_KEY to enable AI-powered analysis."
       });
     }
-
-    // candidate models to try (some accounts may not have access to all models)
-    const candidateModels = [
-      'gemini-1.5-flash-latest',
-      'gemini-1.0',
-      'text-bison-001'
-    ];
-  let chosenModelName: string | null = null;
-  let result: any = null;
-  // Keep a reference to the chosen model instance so we can reuse it for report generation
-  let selectedModelInstance: any = null;
 
     const calculationPrompt = `
 You are an expert carbon accountant and sustainability consultant. Analyze this business/project description and provide a comprehensive carbon footprint calculation.
@@ -125,132 +114,17 @@ Provide realistic, industry-standard calculations based on current emission fact
 
     let calculation;
     try {
-      // Helper: fallback to calling the v1 REST generateContent endpoint directly
-      // Some keys/accounts expose models only on the v1 endpoint. If the SDK
-      // (which may call v1beta) returns 404, we'll try the v1 REST path.
-      async function tryV1Generate(apiKey: string | undefined, modelName: string, prompt: string) {
-        if (!apiKey) return null;
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const resp = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ instances: [{ content: prompt }] })
-          });
-          const txt = await resp.text();
-          return { response: { status: resp.status, text: () => Promise.resolve(txt) }, status: resp.status };
-        } catch (e) {
-          console.warn('ai-calculator: v1 generateContent fetch failed:', (e as any)?.message || e);
-          return null;
-        }
-      }
+      const chatCompletion = await groqClient.chat.completions.create({
+        messages: [
+          { role: 'system', content: 'You are an expert carbon accountant. Respond ONLY with valid JSON, no additional text.' },
+          { role: 'user', content: calculationPrompt }
+        ],
+        model: 'qwen/qwen3.8-27b',
+        temperature: 0.3,
+        max_tokens: 2048,
+      });
 
-      // Try candidate models in order until one produces a non-error response
-      for (const candidate of candidateModels) {
-        try {
-          selectedModelInstance = genAI.getGenerativeModel({ model: candidate });
-          console.log('ai-calculator: attempting model', candidate);
-          result = await selectedModelInstance.generateContent(calculationPrompt);
-          const upstreamStatus = result?.response?.status ?? result?.status;
-          if (typeof upstreamStatus === 'number' && upstreamStatus >= 400) {
-            console.warn('ai-calculator: model', candidate, 'returned status', upstreamStatus);
-            if (upstreamStatus === 404) {
-              // Try the v1 REST generateContent endpoint as a fallback for this model
-              const v1res = await tryV1Generate(apiKey, candidate, calculationPrompt);
-              if (v1res && (v1res?.response?.status ?? v1res?.status) < 400) {
-                result = v1res;
-                chosenModelName = candidate;
-                console.log('ai-calculator: v1 generateContent succeeded for', candidate);
-                break;
-              }
-              continue; // try next model
-            }
-            // for other statuses, also try next model
-            continue;
-          }
-          chosenModelName = candidate;
-          console.log('ai-calculator: model selected', chosenModelName);
-          break;
-        } catch (mErr) {
-          console.warn('ai-calculator: model', candidate, 'failed to init or call:', (mErr as any)?.message || mErr);
-          result = null;
-          continue;
-        }
-      }
-
-      if (!result) {
-        // As a last resort, call the provider's ListModels endpoint to discover
-        // what models are available to this API key and try them dynamically.
-        try {
-          const listUrl = `https://generativelanguage.googleapis.com/v1/models?key=${encodeURIComponent(apiKey || '')}`;
-          const listResp = await fetch(listUrl);
-          if (listResp.ok) {
-            const listJson = await listResp.json();
-            const remoteModels: string[] = (listJson?.models || [])
-              .map((m: any) => String(m?.name || ''))
-              .filter(Boolean)
-              .map((n: string) => n.replace(/^models\//, ''));
-            console.log('ai-calculator: discovered models from ListModels:', remoteModels.join(', '));
-
-            for (const remote of remoteModels) {
-              if (candidateModels.includes(remote)) continue; // already tried
-              try {
-                console.log('ai-calculator: attempting discovered model', remote);
-                selectedModelInstance = genAI.getGenerativeModel({ model: remote });
-                const r = await selectedModelInstance.generateContent(calculationPrompt);
-                const upstreamStatus = r?.response?.status ?? r?.status;
-                if (typeof upstreamStatus === 'number' && upstreamStatus >= 400) {
-                  console.warn('ai-calculator: discovered model', remote, 'returned status', upstreamStatus);
-                  if (upstreamStatus === 404) {
-                    // Try v1 REST generateContent for discovered model
-                    const v1res = await tryV1Generate(apiKey, remote, calculationPrompt);
-                    if (v1res && (v1res?.response?.status ?? v1res?.status) < 400) {
-                      result = v1res;
-                      chosenModelName = remote;
-                      console.log('ai-calculator: v1 generateContent succeeded for discovered model', remote);
-                      break;
-                    }
-                  }
-                  continue;
-                }
-                result = r;
-                chosenModelName = remote;
-                console.log('ai-calculator: discovered model selected', chosenModelName);
-                break;
-              } catch (dmErr) {
-                console.warn('ai-calculator: discovered model', remote, 'failed:', (dmErr as any)?.message || dmErr);
-                continue;
-              }
-            }
-          } else {
-            console.warn('ai-calculator: ListModels request failed with status', listResp.status);
-          }
-        } catch (listErr) {
-          console.warn('ai-calculator: ListModels error:', (listErr as any)?.message || listErr);
-        }
-
-        if (!result) {
-          throw new Error('No candidate model produced a usable response');
-        }
-      }
-
-      // Normalize getting the response text from different result shapes
-      const responseText = typeof result?.response?.text === 'function'
-        ? await result.response.text()
-        : String(result);
-
-      // If the upstream service returned an HTTP error status, surface it (no secrets)
-      const upstreamStatus = result?.response?.status ?? result?.status;
-      if (typeof upstreamStatus === 'number' && upstreamStatus >= 400) {
-        // Log a short snippet of the upstream body for diagnostics (no secrets)
-        console.error('Upstream AI error:', upstreamStatus, responseText?.slice?.(0, 200));
-        return NextResponse.json({
-          success: false,
-          upstreamError: true,
-          upstreamStatus,
-          message: 'Upstream AI service returned an error. See server logs for non-secret details.'
-        }, { status: 502 });
-      }
+      const responseText = chatCompletion.choices?.[0]?.message?.content || '';
 
       // Clean the response to ensure it's valid JSON
       let cleanedResponse = (responseText || '').trim();
@@ -269,12 +143,11 @@ Provide realistic, industry-standard calculations based on current emission fact
         throw jsonErr;
       }
     } catch (parseError: any) {
-      // If parseError is a structured upstream error, include its status/message in logs
       console.error('AI response parsing error:', (parseError && (parseError.status || parseError.message)) || parseError);
 
-      // Check for rate limit/model-not-found style errors and return a helpful fallback
+      // Check for rate limit errors and return a helpful fallback
       const msg = String(parseError?.message || parseError || 'Unknown error');
-      if (parseError?.status === 429 || parseError?.status === 404 || msg.includes('RATE_LIMIT_EXCEEDED') || msg.includes('not found')) {
+      if (parseError?.status === 429 || msg.includes('rate_limit') || msg.includes('Rate limit')) {
         return NextResponse.json({
           success: true,
           rateLimited: true,
@@ -323,7 +196,7 @@ Provide realistic, industry-standard calculations based on current emission fact
             query,
             timestamp: new Date().toISOString()
           },
-          message: "AI service temporarily unavailable (model access issue or rate limit). Showing sample calculation. Please check your API key configuration or try again later."
+          message: "AI service temporarily unavailable (rate limit). Showing sample calculation. Please try again later."
         });
       }
 
@@ -362,14 +235,16 @@ Include charts/tables using HTML/CSS, professional formatting, and executive-lev
 `;
 
       try {
-        // Ensure we have a model instance to generate the report. If not, create one from chosenModelName.
-        if (!selectedModelInstance && chosenModelName) {
-          selectedModelInstance = genAI.getGenerativeModel({ model: chosenModelName });
-        }
-        if (selectedModelInstance) {
-          const reportResult = await selectedModelInstance.generateContent(reportPrompt);
-          reportContent = typeof reportResult?.response?.text === 'function' ? await reportResult.response.text() : String(reportResult);
-        }
+        const reportResult = await groqClient.chat.completions.create({
+          messages: [
+            { role: 'system', content: 'You are a professional report generator. Create well-formatted HTML reports.' },
+            { role: 'user', content: reportPrompt }
+          ],
+          model: 'qwen/qwen3.8-27b',
+          temperature: 0.3,
+          max_tokens: 4096,
+        });
+        reportContent = reportResult.choices?.[0]?.message?.content || null;
       } catch (reportError) {
         console.error('Report generation error:', (reportError as any)?.message || reportError);
         // Continue without report if generation fails

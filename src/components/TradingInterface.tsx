@@ -79,67 +79,88 @@ export default function TradingInterface() {
     }
   }, []);
 
-  // Fetch recent trades
+  // Fetch recent trades — from real backend
   const fetchRecentTrades = useCallback(async (symbol: string) => {
+    try {
+      const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:8000';
+      const response = await fetch(`${API_BASE}/api/credits/trades?limit=20`);
+      const data = await response.json();
+      if (data.success && data.trades?.length > 0) {
+        // Map backend trade format to TradingInterface format
+        setRecentTrades(data.trades.map((t: any) => ({
+          id:        t.id || t._id || String(Math.random()),
+          symbol:    'CCX',
+          side:      t.action === 'buy' ? 'buy' : 'sell',
+          price:     t.price || 12.34,
+          quantity:  t.amount || 0,
+          total:     t.total_value || 0,
+          timestamp: new Date(t.timestamp).getTime(),
+          txHash:    t.id,
+        })));
+        return;
+      }
+    } catch (error) {
+      console.error('Error fetching real trades:', error);
+    }
+    // Fallback to mock trades if backend unreachable
     try {
       const response = await fetch(`/api/trading/history?symbol=${symbol}&limit=10`);
       const data = await response.json();
-      if (data.success) {
-        setRecentTrades(data.trades);
-      }
-    } catch (error) {
-      console.error('Error fetching trades:', error);
+      if (data.success) setRecentTrades(data.trades);
+    } catch (e) {
+      console.error('Error fetching mock trades:', e);
     }
   }, []);
 
-  // Execute trade
+  // Execute trade — calls real FastAPI backend
   const executeTrade = async () => {
-    if (!isConnected || !account?.address) {
-      alert('Please connect your wallet first');
+    if (!quantity || parseFloat(quantity) <= 0) {
+      alert('Please enter a valid quantity');
       return;
     }
 
-    if (!price || !quantity) {
-      alert('Please enter price and quantity');
-      return;
-    }
+    // Use wallet address if connected, otherwise use a localStorage user ID
+    const userId = account?.address
+      ? `wallet_${account.address.toLowerCase()}`
+      : (typeof window !== 'undefined' ? localStorage.getItem('carbonx_user_id') || 'demo_user' : 'demo_user');
 
     setOrderLoading(true);
     try {
-      // Sign a message to verify ownership
-      const message = `Trade order: ${side} ${quantity} ${selectedAsset} at ${price} USDC`;
-      await signMessage(message);
-
-      // Execute trade via API
-      const response = await fetch('/api/trading/history', {
+      const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:8000';
+      const response = await fetch(`${API_BASE}/api/credits/trade`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          symbol: selectedAsset,
-          side,
-          price: parseFloat(price),
-          quantity: parseFloat(quantity),
-          userAddress: account.address
-        })
+          user_id: userId,
+          action: side,   // 'buy' or 'sell'
+          amount: parseFloat(quantity),
+        }),
       });
 
       const result = await response.json();
+
       if (result.success) {
-        alert(`Trade executed! TX: ${result.trade.txHash}`);
-        // Reset form
-        setPrice('');
+        const trade = result.trade;
+        alert(`✅ Trade executed!\n${side.toUpperCase()} ${quantity} ${selectedAsset}\nPrice: $${trade.price}\nTotal: $${trade.total_value}\nStatus: ${trade.status}`);
         setQuantity('');
-        // Refresh data
+        setPrice('');
         fetchRecentTrades(selectedAsset);
         fetchOrderBook(selectedAsset);
       } else {
-        alert('Trade failed: ' + result.error);
+        const errMsg = result.message || result.detail?.message || 'Trade failed';
+        if (errMsg.includes('Insufficient holdings')) {
+          alert(`❌ ${errMsg}\n\nYou need to buy credits before selling.`);
+        } else {
+          alert('Trade failed: ' + errMsg);
+        }
       }
-    } catch (error) {
-      console.error('Error executing trade:', error);
-      alert('Trade execution failed');
+    } catch (error: any) {
+      console.error('Trade error:', error);
+      if (error?.message?.includes('fetch') || error?.message?.includes('ECONNREFUSED')) {
+        alert('❌ Cannot connect to backend. Make sure the backend is running on port 8000.');
+      } else {
+        alert('Trade execution failed: ' + error?.message);
+      }
     } finally {
       setOrderLoading(false);
     }
@@ -337,7 +358,7 @@ export default function TradingInterface() {
               {/* Submit Button */}
               <button
                 onClick={executeTrade}
-                disabled={!isConnected || orderLoading || !price || !quantity}
+                disabled={orderLoading || !quantity || parseFloat(quantity || '0') <= 0}
                 className={`w-full py-3 rounded-lg font-semibold transition-colors ${
                   side === 'buy'
                     ? 'bg-green-600 hover:bg-green-700 text-white'

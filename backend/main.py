@@ -1,22 +1,80 @@
+"""
+CarbonX FastAPI backend — entry point.
+
+Startup:  connects to MongoDB Atlas, verifies indexes.
+Shutdown: closes Motor client cleanly.
+"""
+from __future__ import annotations
+
+import logging
+import os
+
+from contextlib import asynccontextmanager
+from dotenv import load_dotenv
+
+# Load .env before anything else reads os.getenv()
+load_dotenv()
+
 from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from routers import auth, credits, rewards
-import os
-import json
-from datetime import datetime
-import logging
+from datetime import datetime, timezone
 
-# Basic logger
-logger = logging.getLogger("uvicorn.error")
+from database import connect, disconnect, get_db, Collections
 
-app = FastAPI(title="CarbonX Backend", version="0.1.0")
+# ── Logging ───────────────────────────────────────────────────────────────────
+log_level = os.getenv("LOG_LEVEL", "INFO").upper()
+logging.basicConfig(
+    level=getattr(logging, log_level, logging.INFO),
+    format="%(asctime)s | %(levelname)-8s | %(name)s — %(message)s",
+)
+logger = logging.getLogger("carbonx")
 
-origins = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "https://carbonx-future.vercel.app",  # Production frontend
-]
+
+# ── Lifespan (replaces on_event deprecated pattern) ──────────────────────────
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # ── startup ──────────────────────────────────────────────────
+    logger.info("Starting CarbonX backend …")
+    await connect()
+    logger.info("MongoDB connected. Server ready.")
+
+    # Start ML retraining scheduler
+    scheduler = None
+    try:
+        from ml.data_collector import setup_scheduled_retraining
+        scheduler = setup_scheduled_retraining(app)
+        if scheduler:
+            scheduler.start()
+            logger.info("ML scheduled retraining enabled (24h interval).")
+    except Exception as exc:
+        logger.warning(f"Scheduler setup skipped: {exc}")
+
+    yield
+    # ── shutdown ─────────────────────────────────────────────────
+    logger.info("Shutting down …")
+    try:
+        if scheduler:
+            scheduler.shutdown(wait=False)
+    except Exception:
+        pass
+    await disconnect()
+
+
+# ── App ───────────────────────────────────────────────────────────────────────
+app = FastAPI(
+    title="CarbonX Backend",
+    version="1.0.0",
+    description="Carbon credit marketplace + rewards + auth",
+    lifespan=lifespan,
+)
+
+# ── CORS ──────────────────────────────────────────────────────────────────────
+_raw_origins = os.getenv(
+    "ALLOWED_ORIGINS",
+    "http://localhost:3000,http://127.0.0.1:3000",
+)
+origins = [o.strip() for o in _raw_origins.split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
@@ -26,99 +84,64 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
-app.include_router(credits.router, prefix="/api/credits", tags=["credits"])
-app.include_router(rewards.router, prefix="/api/rewards", tags=["rewards"])
+# ── Routers ───────────────────────────────────────────────────────────────────
+from routers import auth, credits, rewards  # noqa: E402
+from routers import ai_calculator, plastic_calculator, event_planner, chatbot  # noqa: E402
+from routers import prediction, fraud, sustainability, portfolio, risk_gate, audit  # noqa: E402
+from routers import data_management  # noqa: E402
+
+app.include_router(auth.router,              prefix="/api/auth",           tags=["Auth"])
+app.include_router(credits.router,           prefix="/api/credits",        tags=["Credits"])
+app.include_router(rewards.router,           prefix="/api/rewards",        tags=["Rewards"])
+if os.getenv("ENABLE_DEBUG_ROUTES") == "1":
+    from routers import debug
+    app.include_router(debug.router, prefix="/api/debug", tags=["Debug"])
+app.include_router(ai_calculator.router,     prefix="/api/ai",             tags=["AI"])
+app.include_router(plastic_calculator.router,prefix="/api/ai",             tags=["AI"])
+app.include_router(event_planner.router,     prefix="/api/ai",             tags=["AI"])
+app.include_router(chatbot.router,           prefix="/api/ai",             tags=["AI"])
+app.include_router(prediction.router,        prefix="/api/prediction",     tags=["M2-Prediction"])
+app.include_router(fraud.router,             prefix="/api/fraud",          tags=["M3-Fraud"])
+app.include_router(sustainability.router,    prefix="/api/sustainability",  tags=["M4-Sustainability"])
+app.include_router(portfolio.router,         prefix="/api/portfolio",      tags=["M5-Portfolio"])
+app.include_router(risk_gate.router,         prefix="/api/risk",           tags=["M6-RiskGate"])
+app.include_router(audit.router,             prefix="/api/audit",          tags=["Audit"])
+app.include_router(data_management.router, prefix="/api/data",            tags=["ML-Data"])
 
 
-@app.get("/")
+# ── Root ──────────────────────────────────────────────────────────────────────
+@app.get("/", tags=["Root"])
 def root():
-    return {"status": "ok", "service": "carbonx-backend"}
+    return {"status": "ok", "service": "carbonx-backend", "version": "1.0.0"}
 
 
-@app.get("/api/debug/db")
-def debug_database():
-    """Debug endpoint to check rewards database state"""
-    try:
-        db_file = "rewards_db.json"
-
-        # Check if file exists
-        file_exists = os.path.exists(db_file)
-
-        # Try to read the file
-        db_content = None
-        file_size = 0
-        user_count = 0
-
-        if file_exists:
-            file_size = os.path.getsize(db_file)
-            try:
-                with open(db_file, "r", encoding="utf-8") as f:
-                    db_content = json.load(f)
-                    user_count = len(db_content) if isinstance(db_content, dict) else 0
-            except Exception as e:
-                db_content = f"Error reading: {str(e)}"
-
-        return {
-            "file_exists": file_exists,
-            "file_size_bytes": file_size,
-            "user_count": user_count,
-            "working_directory": os.getcwd(),
-            "db_sample": db_content if isinstance(db_content, dict) else str(db_content)[:500],
-        }
-    except Exception as e:
-        logger.exception("Error in debug_database")
-        return {"error": str(e), "working_directory": os.getcwd()}
-
-
-# -------------------------
-# Health & Readiness probes
-# -------------------------
-@app.get("/health", summary="Liveness probe")
+# ── Health / Readiness probes ─────────────────────────────────────────────────
+@app.get("/health", tags=["Health"])
 def health():
-    """
-    Liveness probe. Return 200 when the process is alive.
-    """
-    return {"status": "ok", "timestamp": datetime.utcnow().isoformat() + "Z"}
+    """Liveness probe — always 200 if process is alive."""
+    return {"status": "ok", "timestamp": datetime.now(timezone.utc).isoformat()}
 
 
-@app.get("/ready", summary="Readiness probe")
-def ready():
-    """
-    Readiness probe. Attempts quick checks of critical dependencies.
-    Current implementation checks the presence/readability of `rewards_db.json`.
-    Replace or extend these checks as needed (DB, cache, external services).
-    """
-    checks = {"rewards_db": {"ok": False, "reason": None}}
+@app.get("/ready", tags=["Health"])
+async def ready():
+    """Readiness probe — pings MongoDB to confirm connectivity."""
+    checks: dict = {"mongodb": {"ok": False, "reason": None}}
 
-    # Check rewards_db.json
-    db_file = "rewards_db.json"
     try:
-        if not os.path.exists(db_file):
-            checks["rewards_db"]["ok"] = False
-            checks["rewards_db"]["reason"] = "file_not_found"
-        else:
-            # try reading and parsing
-            try:
-                with open(db_file, "r", encoding="utf-8") as f:
-                    _ = json.load(f)
-                checks["rewards_db"]["ok"] = True
-                checks["rewards_db"]["reason"] = None
-            except Exception as e:
-                checks["rewards_db"]["ok"] = False
-                checks["rewards_db"]["reason"] = f"read_error: {str(e)[:200]}"
-    except Exception as e:
-        # Any unexpected error
-        logger.exception("Error while running readiness check")
-        checks["rewards_db"]["ok"] = False
-        checks["rewards_db"]["reason"] = f"unexpected_error: {str(e)[:200]}"
+        db = await get_db()
+        await db.command("ping")
+        checks["mongodb"]["ok"] = True
+    except Exception:
+        logger.exception("MongoDB readiness check failed")
+        checks["mongodb"]["reason"] = "Database unavailable"
 
-    # decide overall readiness
-    all_ok = all(item["ok"] for item in checks.values())
-
-    body = {"status": "ready" if all_ok else "not_ready", "checks": checks, "timestamp": datetime.utcnow().isoformat() + "Z"}
+    all_ok = all(v["ok"] for v in checks.values())
+    body   = {
+        "status":    "ready" if all_ok else "not_ready",
+        "checks":    checks,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
 
     if all_ok:
         return body
-    else:
-        return JSONResponse(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, content=body)
+    return JSONResponse(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, content=body)

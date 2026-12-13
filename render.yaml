@@ -1,9 +1,51 @@
 services:
   - type: web
+    plan: free
     name: carbonx-backend
-    env: python
-    buildCommand: pip install -r backend/requirements.txt
+    runtime: python
+    healthCheckPath: /ready
+    buildCommand: >-
+      cd backend && pip install -r requirements.txt &&
+      python -m unittest discover -s tests -p test_review.py &&
+      python -c "from ml.price_pipeline import train_price_model; from ml.fraud_pipeline import train_fraud_model; train_price_model(); train_fraud_model()"
     startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+
+  - type: web
+    plan: free
+    name: carbonx-frontend
+    runtime: node
+    buildCommand: >-
+      npm ci --include=dev --legacy-peer-deps &&
+      node staff.test.cjs && npm run build &&
+      cp -r public .next/standalone/ &&
+      cp -r .next/static .next/standalone/.next/
+    startCommand: HOSTNAME=0.0.0.0 node .next/standalone/server.js
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: "22.17.1"
+      - key: NEXT_PUBLIC_API_BASE
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: NEXT_PUBLIC_TEMPLATE_CLIENT_ID
+        sync: false
+      - key: NEXT_PUBLIC_CHAIN_ID
+        sync: false
+      - key: NEXT_PUBLIC_RPC_URL
+        sync: false
+      - key: NEXT_PUBLIC_CONTRACT_ADDRESS
+        sync: false
+      - key: NEXT_PUBLIC_ERC20_ADDRESS
+        sync: false

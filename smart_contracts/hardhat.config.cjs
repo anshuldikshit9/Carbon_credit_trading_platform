@@ -1,40 +1,16 @@
 require('@nomicfoundation/hardhat-toolbox');
+const { subtask } = require('hardhat/config');
+const { TASK_COMPILE_SOLIDITY_GET_SOLC_BUILD } = require('hardhat/builtin-tasks/task-names');
 
+subtask(TASK_COMPILE_SOLIDITY_GET_SOLC_BUILD).setAction(async ({ solcVersion }, _, next) => {
+  if (solcVersion !== '0.8.26') return next();
+  return { compilerPath: require.resolve('solc/soljson.js'), isSolcJs: true,
+    version: solcVersion, longVersion: require('solc').version() };
+});
 module.exports = {
-  solidity: {
-    version: "0.8.20",
-    settings: {
-      optimizer: {
-        enabled: true,
-        runs: 200,
-      },
-      viaIR: true,
-    },
-  },
+  solidity: { version: '0.8.26', settings: { viaIR: true, optimizer: { enabled: true, runs: 200 } } },
   networks: {
-    hardhat: {
-      chainId: 31337,
-    },
-    localhost: {
-      url: "http://127.0.0.1:8545",
-      chainId: 31337,
-    },
-    polygonMumbai: {
-      url: "https://rpc-mumbai.maticvigil.com/",
-      accounts: [
-        // Add your private key here when ready to deploy
-        // "0xYOUR_PRIVATE_KEY_HERE"
-      ],
-      chainId: 80001,
-    },
-  },
-  etherscan: {
-    apiKey: {
-      polygonMumbai: "YOUR_POLYGONSCAN_API_KEY", // Optional for verification
-    },
-  },
-  typechain: {
-    outDir: "typechain-types",
-    target: "ethers-v6",
+    hardhat: { chainId: 31337 },
+    localhost: { chainId: 31337, url: 'http://127.0.0.1:8545' },
   },
 };

@@ -1,6 +1,7 @@
 # backend/tests/test_health.py
 import os
 import sys
+os.environ.setdefault("JWT_SECRET", "test-only-secret-never-used-for-deployment")
 from fastapi.testclient import TestClient
 
 # Ensure backend folder (the parent of this tests folder) is on sys.path
