@@ -37,7 +37,7 @@ export default function NavBar() {
 				</Link>
 
 				{/* Desktop Navigation */}
-				<nav className="hidden lg:flex items-center text-sm text-zinc-300 space-x-2 nav-links">
+				<nav className="hidden xl:flex items-center text-sm text-zinc-300 space-x-2 nav-links">
 					<button onClick={() => setOpen(true)} className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">Menu</button>
 					
 					{/* AI Tools Dropdown */}
@@ -58,22 +58,21 @@ export default function NavBar() {
 					</div>
 					
 					<Link href="/rewards" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors flex items-center gap-1">
-						🏆 Rewards
+						Rewards
 					</Link>
-					<Link href="/price-prediction" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">📈 Predictions</Link>
-					<Link href="/fraud-detection" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">🛡️ Fraud</Link>
-					<Link href="/sustainability" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">🌱 Sustainability</Link>
-					<Link href="/risk-gate" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">⚖️ Risk Gate</Link>
-					<Link href="/audit" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">📋 Audit</Link>
-					<Link href="#how-it-works" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">How it works</Link>
-					<Link href="#why" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">Why CarbonX</Link>
+					<Link href="/price-prediction" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">Predictions</Link>
+					<Link href="/fraud-detection" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">Fraud</Link>
+					<Link href="/sustainability" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">Sustainability</Link>
+					<Link href="/risk-gate" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">Risk Gate</Link>
+					<Link href="/audit" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">Audit</Link>
 				</nav>
 
 				<div className="flex items-center gap-3">
-					{/* Mobile hamburger menu */}
+					<Link href="/wallet" className="rounded-full bg-emerald-300 px-4 py-2 font-semibold text-sm text-emerald-950 hover:bg-emerald-200">Wallet</Link>
+                    {/* Mobile hamburger menu */}
 					<button 
 						onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-						className="lg:hidden p-2 rounded-lg hover:bg-zinc-800/60 transition-colors"
+						className="xl:hidden p-2 rounded-lg hover:bg-zinc-800/60 transition-colors"
 						aria-label="Toggle menu"
 					>
 						<svg className="w-5 h-5 text-zinc-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -85,18 +84,19 @@ export default function NavBar() {
 						</svg>
 					</button>
 
-					{/* Connect Button - Always visible */}
+					<div className="hidden sm:block">
 					{twClient ? (
 						<ConnectButton client={twClient} appMetadata={{ name: "CarbonX", url: "https://carbonx.local" }} />
 					) : (
 						<span className="text-sm text-zinc-400">Connect</span>
 					)}
+                    </div>
 				</div>
 			</div>
 
 			{/* Mobile Menu */}
 			{mobileMenuOpen && (
-				<div className="lg:hidden border-t border-zinc-800 bg-zinc-950/95 backdrop-blur max-h-[70vh] overflow-y-auto ai-tools-scroll">
+				<div className="xl:hidden border-t border-zinc-800 bg-zinc-950/95 backdrop-blur max-h-[70vh] overflow-y-auto ai-tools-scroll">
 					<div className="px-4 py-4 space-y-2">
 						<button 
 							onClick={() => { setOpen(true); setMobileMenuOpen(false); }}
@@ -150,7 +150,7 @@ export default function NavBar() {
 							onClick={() => setMobileMenuOpen(false)}
 							className="block px-3 py-2 rounded-lg text-zinc-300 hover:bg-zinc-800/60 transition-colors"
 						>
-							🏆 Rewards
+							Rewards
 						</Link>
 						<Link 
 							href="#how-it-works" 

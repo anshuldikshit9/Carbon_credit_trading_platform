@@ -166,7 +166,7 @@ async def login(req: LoginRequest):
         user        = await db[Collections.USERS].find_one({"email": email_lower}, {"_id": 0})
 
         # Constant-time check prevents user-enumeration timing attack
-        dummy = "$2b$12$invalidhashfortimingprotection0000000000000000000000000"
+        dummy = "$2b$12$7B20M8cEV.iXLSgNnX0Uau.isJBBxVuCKZkH9QqwMP81axrxSfaC2"
         stored_hash = user["password_hash"] if user else dummy
         pw_ok = pwd_context.verify(req.password, stored_hash)
 

@@ -9,7 +9,7 @@ export default function WelcomeModal() {
 
   useEffect(() => {
     const seen = localStorage.getItem("carbonx_welcome_seen");
-    if (!seen) setShowModal(true);
+    if (!seen && window.location.pathname === "/") setShowModal(true);
   }, []);
 
   const handleClose = () => {
@@ -32,14 +32,14 @@ export default function WelcomeModal() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.8, opacity: 0 }}
           >
-            <h2 className="text-2xl font-bold mb-4">Welcome to CarbonX 🌍</h2>
+            <h2 className="text-2xl font-bold mb-4">Welcome to CarbonX</h2>
             <p className="text-gray-600 dark:text-gray-300 mb-6">
-              Trade and retire carbon credits with AI and Web3 transparency.
+              Try trading with 10,000 virtual CXC. No wallet extension or payment required.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button onClick={handleClose}>Explore Dashboard</Button>
+              <Button onClick={() => {handleClose(); window.location.assign("/wallet")}}>Try demo wallet</Button>
               <Button variant="secondary" onClick={handleClose}>
-                Connect Wallet
+                Explore site
               </Button>
             </div>
           </motion.div>

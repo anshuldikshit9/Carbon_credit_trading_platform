@@ -3,7 +3,17 @@
 Use Node 22.17 or later. Keep the project and backend environment files private.
 The local development chain and public testnet are separate.
 
-## Wallet setup
+## Try the CXC demo first
+
+Open /wallet and buy five Deccan Solar credits. The 10,000 CXC grant becomes 9,599 CXC after 400 CXC principal and one CXC fee. Sell two and retire three. The result is 9,758 CXC, zero credits held and three retired. Expand the retirement row to download the simulated certificate. The guest demo is stored in this browser, with no API or wallet requirement for trading. Run `node wallet-preview.cjs` to generate a guest-only HTML preview.
+
+Signed-in users get separate MongoDB wallets. The exchange is simulated and prices are fixed. The API checks the authenticated user, order ID, quoted price, ledger signature chain and wallet version. Concurrent writes use a single document version check. Each account is capped at 5,000 entries including the opening grant. Set WALLET_LEDGER_SECRET once and keep it stable across deployments. Without it the backend uses JWT_SECRET. Changing the signing key without migration prevents reading prior history. Anomaly labels use synthetic data and are informational only.
+
+The MetaMask tab reads the configured ERC-1155 and ERC-20 contracts, independently of the demo. It shows up to 20 matching transactions over 2,000 blocks. On Base Sepolia, use the address explorer link for full history. ETH execution cost is separate from rollup data fees.
+
+Run `node staff.test.cjs`, `node wallet.test.cjs`, and `node wallet.test.cjs --chain` after compiling the contracts. From backend, run `python -m unittest discover -s tests -p test_ledger.py`.
+
+## Optional testnet setup
 
 1. Create a separate MetaMask account for testing. Never use a published Hardhat account on a shared network.
 2. Sign in at https://faucet.chainstack.com and request Base Sepolia test ETH for the public wallet address. No real ETH is required for this workflow. See https://docs.base.org/get-started/get-funds for other faucets.

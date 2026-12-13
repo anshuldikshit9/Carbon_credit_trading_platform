@@ -524,7 +524,7 @@ export default function ModernMarketplace() {
           <Reveal className="text-center max-w-4xl mx-auto">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-700 text-xs mb-6 border-indigo-900 bg-indigo-900/30 text-indigo-300">
               <CheckCircle className="w-3 h-3" />
-              Verified Carbon Credits
+              Blockchain marketplace
             </div>
             <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.05]">
               Carbon Credit
@@ -534,10 +534,10 @@ export default function ModernMarketplace() {
               </span>
             </h1>
             <p className="mt-6 text-zinc-300 text-lg md:text-xl max-w-3xl mx-auto">
-              Trade verified carbon credits from real projects worldwide. Support climate action while building your carbon portfolio with blockchain-verified credits.
+              Only active contract listings can be purchased. Registry examples are for browsing.
               <br />
               <span className="text-sm text-indigo-400 mt-2 inline-block">
-                🌿 We plan to integrate Toucan's APIs in the future to fetch certified credits directly from Verra registry on Polygon.
+                <a className="underline" href="/wallet">Try the 10,000 CXC demo wallet without MetaMask</a>
               </span>
             </p>
           </Reveal>

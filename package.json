@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "test:wallet": "node wallet.test.cjs --chain",
     "chain:sepolia": "node smart_contracts/scripts/base-sepolia.cjs",
     "chain:local": "node smart_contracts/scripts/start-local.cjs",
     "chain:test": "npm --prefix smart_contracts test",

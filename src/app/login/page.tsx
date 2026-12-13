@@ -16,7 +16,7 @@ export default function Login() {
     try {
       await staff("login", { email, password });
       setPassword("");
-      window.location.assign("/dashboard");
+      window.location.assign("/wallet");
     } catch (e: any) {
       setStatus(e.message);
     }

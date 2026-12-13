@@ -81,7 +81,7 @@ export default function Home() {
                 <ConnectButton client={twClient} appMetadata={{ name: "CarbonX", url: "https://carbonx.local" }} />
               ) : null}
               <div className="flex flex-wrap items-center justify-center gap-3 btn-row">
-                <CTA href="/dashboard" label="Launch App" />
+                <CTA href="/wallet" label="Try demo wallet" />
                 <CTA href="#how-it-works" label="How it works" variant="secondary" />
               </div>
             </Reveal>
@@ -169,7 +169,7 @@ export default function Home() {
           <h3 className="text-2xl md:text-3xl font-bold text-zinc-900">Ready to build a climate-positive portfolio?</h3>
           <p className="text-zinc-700 mt-2">Connect your wallet and start trading credits in minutes.</p>
           <div className="mt-6 flex justify-center">
-            <CTA href="/dashboard" label="Launch App" />
+            <CTA href="/wallet" label="Try demo wallet" />
           </div>
         </div>
       </section>

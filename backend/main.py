@@ -85,11 +85,12 @@ app.add_middleware(
 )
 
 # ── Routers ───────────────────────────────────────────────────────────────────
-from routers import auth, credits, rewards  # noqa: E402
+from routers import wallet, auth, credits, rewards  # noqa: E402
 from routers import ai_calculator, plastic_calculator, event_planner, chatbot  # noqa: E402
 from routers import prediction, fraud, sustainability, portfolio, risk_gate, audit  # noqa: E402
 from routers import data_management  # noqa: E402
 
+app.include_router(wallet.router, prefix="/api/wallet", tags=["Wallet"])
 app.include_router(auth.router,              prefix="/api/auth",           tags=["Auth"])
 app.include_router(credits.router,           prefix="/api/credits",        tags=["Credits"])
 app.include_router(rewards.router,           prefix="/api/rewards",        tags=["Rewards"])

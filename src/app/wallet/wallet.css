@@ -1,0 +1,19 @@
+.cx-wallet{background:radial-gradient(ellipse at 25% 10%,#102620,transparent 46%),#090d0d;min-height:100vh;font-variant-numeric:tabular-nums;color:#f1f6f4}
+.cx-wallet h2{font-size:1.2rem;font-weight:600;letter-spacing:-.025em}
+.cx-wallet button:focus-visible,.cx-wallet summary:focus-visible,.cx-wallet select:focus-visible,.cx-wallet input:focus-visible{outline:2px solid #71ebc3;outline-offset:3px}
+.cx-caption{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#85dfbf;font-weight:600}
+.cx-switch{display:flex;background:#090d0d;padding:4px;border:1px solid #ffffff20;border-radius:14px;gap:4px}
+.cx-switch button,.cx-chip{font-size:14px;padding:9px 16px;border-radius:10px;color:#b0bcb9}
+.cx-switch button[aria-pressed=true],.cx-chip:hover{background:#243d36;color:#a6f6d4}
+.cx-chip{border:1px solid #ffffff20;padding:5px 13px}
+.cx-balance{isolation:isolate;position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(120deg,#b7fadd,#70dbb5 70%,#58bdad);color:#063a30;padding:clamp(20px,4vw,32px)}
+.cx-balance:after{content:"";position:absolute;width:80%;aspect-ratio:1;top:-55%;right:-28%;background:repeating-radial-gradient(ellipse at 60% 40%,transparent 0 10px,#103e3833 11px,transparent 12px);transform:rotate(37deg) scaleY(1.35);border-radius:45%;pointer-events:none}
+.cx-row{display:flex;width:100%;gap:12px;align-items:center;padding:12px 10px;text-align:left;font-size:14px;margin-top:4px;border:1px solid transparent;border-radius:14px}
+.cx-row:hover,.cx-row[aria-pressed=true]{background:#173028;border-color:#2e554a}
+.cx-row small{display:block;color:#a1b1ac;margin-top:3px}
+.cx-asset{display:grid;place-items:center;border-radius:12px;width:40px;height:40px}
+.cx-asset.solar{background:#46391d;color:#ffda84}.cx-asset.forest{background:#174435;color:#8ce5b6}.cx-asset.wind{background:#20394b;color:#97d8ff}
+.cx-input{display:block;font-size:16px;margin-top:8px;border:1px solid #ffffff26;background:#0a100f;color:#fff;padding:12px;border-radius:12px;width:100%}
+.cx-pair{display:flex;align-items:baseline;justify-content:space-between;gap:12px;text-align:right}
+.cx-pair>span:first-child{color:#abbbb6;text-align:left}
+@media(max-width:460px){.cx-row{font-size:13px;gap:8px;padding:10px 6px}.cx-asset{width:32px;height:32px}.cx-switch button{padding:9px 12px}}

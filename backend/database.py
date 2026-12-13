@@ -62,7 +62,6 @@ async def connect() -> None:
         connectTimeoutMS=8_000,
         socketTimeoutMS=30_000,
         maxPoolSize=10,
-        tlsAllowInvalidCertificates=True,
     )
 
     # Best-effort ping — warn but do NOT crash the server if Atlas is unreachable

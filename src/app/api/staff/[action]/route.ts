@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
 const routes = new Map([
+  ["GET wallet", "/api/wallet"],
+  ["POST wallet", "/api/wallet"],
   ["POST login", "/api/auth/login"],
   ["GET history", "/api/audit/history?limit=100"],
   ["GET stats", "/api/audit/stats"],
