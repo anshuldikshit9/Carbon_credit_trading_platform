@@ -253,17 +253,9 @@ This project is licensed under the **MIT License** - see the [LICENSE.md](LICENS
 
 You are free to use, modify, and distribute this project in accordance with the license terms.
 
-## 👨‍💻 Developer
-
-**Akshit Tiwari**
-- 🐙 GitHub: [@AkshitTiwarii](https://github.com/AkshitTiwarii)
-- 💼 LinkedIn: [akshit-tiwarii](https://www.linkedin.com/in/akshit-tiwarii/)
-- 📧 Email: akshittiwari29@gmail.com
-
 ## 🙏 Acknowledgments
 
 - [Google AI](https://ai.google.dev/) for Gemini AI integration
-- [ThirdWeb](https://thirdweb.com/) for Web3 development tools
 - [Vercel](https://vercel.com/) for Next.js framework
 - [Tailwind CSS](https://tailwindcss.com/) for styling system
 - Open source carbon data providers and environmental organizations
@@ -277,25 +269,5 @@ You are free to use, modify, and distribute this project in accordance with the 
 - **UI/UX**: Modern dark theme with responsive design
 
 ---
-
-## ✨ Contributors
-
-
-#### Thanks to all the wonderful contributors 💖
-
-<a href="https://github.com/AkshitTiwarii/carbonx/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=AkshitTiwarii/carbonx" />
-</a>
-
-
-#### See full list of contributor contribution [Contribution Graph](https://github.com/AkshitTiwarii/carbonx/graphs/contributors)  
-<div align="center">
-
----
-
-**🌱 Building a sustainable future with AI and blockchain technology**
-
-[⭐ Star this repository](https://github.com/AkshitTiwarii/carbonx) if you find it helpful!
-
 </div>
 
