@@ -2,6 +2,20 @@
 const assert = require('node:assert/strict');
 async function test() {
   const url = new URL('/api/chain-demo', process.env.CARBONX_URL || 'http://127.0.0.1:3000');
+  for (const [path,marker] of Object.entries({
+    '/':'Starting demo balance','/wallet':'My wallet','/demo':'Trace a carbon trade',
+    '/contact':'Open GitHub Issues','/terms':'Demo terms','/privacy':'Guest activity',
+    '/login':'/signup','/signup':'Create'
+  })) {
+    const page = await fetch(new URL(path,url),{redirect:'error'});
+    assert.equal(page.status,200,path);
+    assert.ok((await page.text()).includes(marker),path);
+  }
+  assert.equal((await fetch(new URL('/api/staff/wallet',url))).status,401);
+  const ready = await fetch(new URL('/api/backend/ready',url));
+  assert.equal(ready.status,200);
+  assert.equal((await ready.json()).checks.mongodb.ok,true);
+  console.log('Verified public pages, session guard and database readiness.');
   const post = () => fetch(url,{method:'POST',headers:{'x-carbonx-demo':'run'}});
   assert.equal((await fetch(url,{method:'POST'})).status,403);
   const response = await post();

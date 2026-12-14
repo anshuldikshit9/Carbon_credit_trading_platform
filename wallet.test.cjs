@@ -62,3 +62,31 @@ async function chainTest(){
   console.log('Hardhat wallet read passed: balances, transfer logs, gas and fee payer');
 }
 if(process.argv.includes('--chain'))chainTest().catch(e=>{console.error(e);process.exitCode=1});
+
+async function testRecovery() {
+  const {account}=load('src/app/wallet/ledger.ts');
+  const original=global.fetch;
+  const calls=[];
+  try {
+    global.fetch=async (_,options)=>{
+      calls.push(options.body);
+      return calls.length===1 ? new Response(null,{status:503}) : Response.json({wallet:bought});
+    };
+    assert.equal((await account(order)).balance,9599);
+    assert.deepEqual(calls,[JSON.stringify(order),JSON.stringify(order)]);
+    calls.length=0;
+    global.fetch=async (_,options)=>{
+      calls.push(options.method);
+      if(options.method==='POST') throw Error('Lost acknowledgement');
+      return Response.json({wallet:bought});
+    };
+    assert.equal((await account(order)).version,2);
+    assert.deepEqual(calls,['POST','POST','GET']);
+    let attempts=0;
+    global.fetch=async ()=>{attempts++;return new Response(null,{status:409})};
+    await assert.rejects(account(order),/Another trade/);
+    assert.equal(attempts,1);
+    console.log('Verified safe order replay, reconciliation and conflict handling.');
+  } finally { global.fetch=original; }
+}
+if(!process.argv.includes('--chain')) testRecovery().catch(e=>{console.error(e);process.exitCode=1});

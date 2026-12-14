@@ -70,12 +70,34 @@ export async function guestTrade(order: Order) {
 }
 
 export async function account(order?: Order): Promise<Wallet | null> {
-  const response = await fetch('/api/staff/wallet', {cache:'no-store', method:order?'POST':'GET',
-    headers:{'Content-Type':'application/json'},body:order?JSON.stringify(order):undefined});
-  if (response.status === 401 && !order) return null;
-  if (response.status === 401) throw Error('Session expired. Sign in again to check your balance.');
-  if (response.status === 409) throw Error('Another trade changed this wallet. Refresh and review again.');
-  if (response.status === 422) throw Error('Order rejected. Check the amount and your holdings.');
-  if (!response.ok) throw Error('Could not verify your account. Refresh before placing another order.');
-  return (await response.json()).wallet;
+  // Preserve the exact order ID and version. The server deduplicates before applying a write.
+  const body = order ? JSON.stringify(order) : undefined;
+  for (let attempt=0; attempt<2; attempt++) {
+    let response:Response|undefined;
+    try {
+      response = await fetch('/api/staff/wallet', {cache:'no-store', method:order?'POST':'GET',
+        headers:{'Content-Type':'application/json'}, body, signal:AbortSignal.timeout(50000)});
+    } catch { /* A lost acknowledgement can still mean the order settled. */ }
+    if (!response || [408,502,503,504].includes(response.status)) {
+      if (!attempt) {
+        await new Promise(resolve=>setTimeout(resolve,1000));
+        continue;
+      }
+      break;
+    }
+    if (response.status === 401 && !order) return null;
+    if (response.status === 401) throw Error('Session expired. Sign in again to check your balance.');
+    if (response.status === 409) throw Error('Another trade changed this wallet. Refresh and review again.');
+    if (response.status === 422) throw Error('Order rejected. Check the amount and your holdings.');
+    if (!response.ok) throw Error('Could not verify your account. Refresh before placing another order.');
+    const wallet:Wallet = (await response.json()).wallet;
+    if (!order || wallet.events.some(e=>e.id===order.id)) return wallet;
+    break;
+  }
+  if (order) {
+    const current = await account().catch(()=>null);
+    if (current?.events.some(e=>e.id===order.id)) return current;
+    throw Error('Settlement is unconfirmed. Retry this same order or refresh your history before placing another.');
+  }
+  throw Error('The wallet service is taking longer than expected. Try again or open the guest demo.');
 }

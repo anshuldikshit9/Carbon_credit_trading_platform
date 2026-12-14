@@ -64,7 +64,7 @@ export default function Home() {
                 Trade. Offset. Predict.
               </h2>
               <p className="text-zinc-300 text-base md:text-lg lg:text-xl max-w-2xl mx-auto">
-                A futuristic marketplace that gives carbon credits real utility—transparent, liquid, and intelligent.
+                Practice trading with virtual CXC, retire simulated credits and inspect Solidity transactions on a temporary network.
               </p>
             </Reveal>
           </div>
@@ -101,14 +101,14 @@ export default function Home() {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <FeatureCard title="Real-time Trading" desc="Buy and sell carbon credits with live liquidity and best execution." icon={
+          <FeatureCard title="Trading simulator" desc="Buy and sell at fixed prices. Review the fee and new balance before confirming." icon={
             <IconSpark />
           } />
           <FeatureCard title="AI Footprint" desc="Quantify and offset your carbon impact with AI-guided tooling." icon={<IconBrain />} />
-          <FeatureCard title="Price Prediction" desc="ML models forecast credit prices for smarter entries and exits." icon={<IconChart />} />
+          <FeatureCard title="Price Prediction" desc="Explore a price model trained on synthetic market data." icon={<IconChart />} />
           <FeatureCard title="Fraud Detection" desc="Anomaly detection flags suspicious credits and behaviors." icon={<IconShield />} />
-          <FeatureCard title="On-chain Proof" desc="Transparent, verifiable ownership and retirements on-chain." icon={<IconBlock />} />
-          <FeatureCard title="Portfolio Tools" desc="Track PnL, holdings, and retirement progress instantly." icon={<IconWallet />} />
+          <FeatureCard title="On-chain Proof" desc="Inspect the gas, addresses and receipts from a Hardhat test run." icon={<IconBlock />} />
+          <FeatureCard title="Portfolio Tools" desc="Review holdings, trade history and simulated retirement certificates." icon={<IconWallet />} />
         </div>
       </section>
 
@@ -119,11 +119,11 @@ export default function Home() {
     <section id="how-it-works" className="relative z-10 mx-auto max-w-7xl px-4 py-12 md:py-16">
         <Reveal className="text-center mb-10">
           <h2 className="text-3xl md:text-5xl font-bold">How CarbonX works</h2>
-          <p className="text-zinc-600 dark:text-zinc-400 mt-3">Three steps to climate-positive action.</p>
+          <p className="text-zinc-600 dark:text-zinc-400 mt-3">Try a complete trading cycle without real money.</p>
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <StepCard step="01" title="Connect wallet" desc="Use your wallet to access markets and tools securely." />
-          <StepCard step="02" title="Trade & offset" desc="Buy, sell, and retire credits with one click." />
+          <StepCard step="01" title="Open the demo wallet" desc="Start as a guest or sign in to save your history." />
+          <StepCard step="02" title="Trade & offset" desc="Review a purchase, then sell or retire your credits." />
           <StepCard step="03" title="Track impact" desc="Monitor holdings, price trends, and offset progress." />
         </div>
       </section>
@@ -146,17 +146,16 @@ export default function Home() {
       <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-emerald-300/20 blur-3xl" />
       <h3 className="text-2xl md:text-3xl font-semibold mb-3 text-zinc-900">Carbon credits with purpose</h3>
       <p className="text-zinc-700">
-                We bring real utility to carbon markets by making credits accessible, liquid, and verifiable. CarbonX turns offsetting
-                into a seamless, data-driven experience backed by AI and transparent on-chain proofs.
+                Compare a signed account ledger with a Solidity settlement. Try a trade, inspect its fees and check what changes when you retire a credit.
               </p>
             </div>
           </Reveal>
           <Reveal delay={100}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <MiniCard title="Liquidity" desc="Trade instantly with aggregated liquidity pools." />
-              <MiniCard title="Transparency" desc="On-chain records and audit trails for every credit." />
+              <MiniCard title="Pricing" desc="Check fixed quotes before each trade." />
+              <MiniCard title="Transparency" desc="Review each entry in your wallet history." />
               <MiniCard title="Intelligence" desc="AI-powered pricing, alerts, and risk checks." />
-              <MiniCard title="Impact" desc="Track your emissions and retire credits that matter." />
+              <MiniCard title="Impact" desc="Track simulated retirements by project." />
             </div>
           </Reveal>
         </div>
@@ -167,7 +166,7 @@ export default function Home() {
         <div className="relative overflow-hidden rounded-3xl border border-emerald-300/40 bg-gradient-to-br from-emerald-100 via-white to-cyan-100 p-10 text-center">
           <div className="absolute -inset-24 -z-10 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.25),transparent_60%)]" />
           <h3 className="text-2xl md:text-3xl font-bold text-zinc-900">Ready to build a climate-positive portfolio?</h3>
-          <p className="text-zinc-700 mt-2">Connect your wallet and start trading credits in minutes.</p>
+          <p className="text-zinc-700 mt-2">Start with virtual credits. No wallet extension required.</p>
           <div className="mt-6 flex justify-center">
             <CTA href="/wallet" label="Try demo wallet" />
           </div>
@@ -264,9 +263,9 @@ function MiniCard({ title, desc }: { title: string; desc: string }) {
 
 function StatsRow() {
   const stats = [
-    { label: "Credits Listed", value: "120k+" },
-    { label: "Avg. Spread", value: "0.12%" },
-    { label: "Carbon Retired", value: "54,200 tCO₂e" },
+    { label: "Starting demo balance", value: "10,000 CXC" },
+    { label: "Simulated projects", value: "3" },
+    { label: "Transactions per Hardhat run", value: "8" },
   ];
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

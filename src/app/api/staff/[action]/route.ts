@@ -30,7 +30,7 @@ async function handle(request: NextRequest, { params }: { params: { action: stri
     const base = process.env.NEXT_PUBLIC_API_BASE || "http://127.0.0.1:8000";
     const upstream = await fetch(base.replace(/\/$/, "") + path, {
       method: request.method, headers, cache: "no-store", redirect: "error",
-      body: post ? await request.text() : undefined, signal: AbortSignal.timeout(12000),
+      body: post ? await request.text() : undefined, signal: AbortSignal.timeout(action === "wallet" ? 40000 : action === "login" ? 30000 : 12000),
     });
     if (!upstream.ok) return error(upstream.status);
     const data = await upstream.json();

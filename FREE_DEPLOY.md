@@ -15,7 +15,7 @@ Run `node staff.test.cjs`, `node wallet.test.cjs`, and `node wallet.test.cjs --c
 
 ## Live Hardhat demonstration
 
-The frontend runs a fixed scenario at /demo. Each POST starts a new in-memory Hardhat chain, verifies both token contracts and returns eight receipts. Gas is measured in the local EVM. There is no public RPC or external signing key. Each run is separate from the CXC ledger. The buyer retains three solar credits and burns one separate offset token. Refreshing discards the displayed receipts, so save the JSON to keep them.
+The frontend runs a fixed scenario at /demo. Each POST starts a new in-memory Hardhat chain, verifies both token contracts and returns eight receipts. Gas is measured in the local EVM. There is no public RPC or external signing key. Each run is separate from the CXC ledger. The buyer retains three solar credits and burns one separate offset token. The browser keeps the latest ten runs locally. Export JSON for a portable copy.
 
 Run the first three npm commands below, then run `npm run dev`. Open /demo on localhost. Run `node demo.test.cjs` against a running server, or set CARBONX_URL to its HTTPS origin. Wait ten seconds after a previous demo before testing.
 

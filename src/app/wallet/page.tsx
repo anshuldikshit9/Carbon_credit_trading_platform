@@ -150,7 +150,7 @@ export default function WalletPage(){
         </div>
       </div>
       {chain?<MetaMask/>:!w?<section className={panel}>
-        {error?<><p role="alert" className="mb-4">{error}</p><button className={btn} onClick={()=>load()}>Retry</button> <button className={btn} onClick={()=>load(true)}>Open guest demo</button></>:<p>Opening wallet…</p>}
+        {error?<><p role="alert" className="mb-4">{error}</p><button className={btn} onClick={()=>load()}>Retry</button> <button className={btn} onClick={()=>load(true)}>Open guest demo</button></>:<p>Opening wallet… The service may take a moment to wake up.</p>}
       </section>:<>
         <div className="grid lg:grid-cols-[1.35fr_1fr] gap-5 items-start">
           <div className="space-y-5 min-w-0">
@@ -226,7 +226,7 @@ export default function WalletPage(){
           </div>
           <p className="my-4 text-sm text-zinc-400">{action==='retire'?'Retired demo credits cannot be traded again.':'This simulated trade uses no real funds or gas.'}</p>
           {error && <p role="alert" className="text-amber-300 mb-3">{error}</p>}
-          <div className="flex justify-between"><button disabled={busy} onClick={()=>setReview(null)}>Cancel</button><button disabled={busy} className={btn} onClick={confirm}>{busy?'Saving…':error?'Retry same order':'Confirm'}</button></div>
+          <div className="flex justify-between"><button disabled={busy} onClick={()=>setReview(null)}>Cancel</button><button disabled={busy} className={btn} onClick={confirm}>{busy?'Checking settlement…':error?'Retry same order':'Confirm'}</button></div>
         </dialog>
       </>}
     </div>
