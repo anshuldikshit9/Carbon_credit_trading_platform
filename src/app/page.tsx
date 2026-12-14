@@ -82,7 +82,7 @@ export default function Home() {
               ) : null}
               <div className="flex flex-wrap items-center justify-center gap-3 btn-row">
                 <CTA href="/wallet" label="Try demo wallet" />
-                <CTA href="#how-it-works" label="How it works" variant="secondary" />
+                <CTA href="/demo" label="Run Hardhat demo" variant="secondary" />
               </div>
             </Reveal>
           </div>

@@ -88,7 +88,7 @@ export default function NavBar() {
 					{twClient ? (
 						<ConnectButton client={twClient} appMetadata={{ name: "CarbonX", url: "https://carbonx.local" }} />
 					) : (
-						<span className="text-sm text-zinc-400">Connect</span>
+						<Link href="/demo" className="text-sm text-emerald-300">Hardhat demo</Link>
 					)}
                     </div>
 				</div>
@@ -98,6 +98,7 @@ export default function NavBar() {
 			{mobileMenuOpen && (
 				<div className="xl:hidden border-t border-zinc-800 bg-zinc-950/95 backdrop-blur max-h-[70vh] overflow-y-auto ai-tools-scroll">
 					<div className="px-4 py-4 space-y-2">
+                        <Link href="/demo" className="block text-emerald-300">Hardhat demo</Link>
 						<button 
 							onClick={() => { setOpen(true); setMobileMenuOpen(false); }}
 							className="block w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:bg-zinc-800/60 transition-colors"

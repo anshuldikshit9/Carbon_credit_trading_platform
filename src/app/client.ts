@@ -1,15 +1,8 @@
 import { createThirdwebClient } from "thirdweb";
 import { ethereum } from "thirdweb/chains";
 
-// Refer to https://portal.thirdweb.com/typescript/v5/client for obtaining a client ID
-const clientId =
-  process.env.NEXT_PUBLIC_THIRDWEB_CLIENT_ID ||
-  process.env.NEXT_PUBLIC_TEMPLATE_CLIENT_ID ||
-  process.env.NEXT_PUBLIC_CLIENT_ID ||
-  "your-client-id"; // Fallback to prevent null client
-
-// Always create a client instance (keeps the exported `client` type stable)
-export const client = createThirdwebClient({ clientId });
+const clientId = process.env.NEXT_PUBLIC_THIRDWEB_CLIENT_ID?.trim();
+export const client = clientId ? createThirdwebClient({ clientId }) : null;
 
 export function getThirdwebClient() {
   return client;

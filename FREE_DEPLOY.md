@@ -13,6 +13,12 @@ The MetaMask tab reads the configured ERC-1155 and ERC-20 contracts, independent
 
 Run `node staff.test.cjs`, `node wallet.test.cjs`, and `node wallet.test.cjs --chain` after compiling the contracts. From backend, run `python -m unittest discover -s tests -p test_ledger.py`.
 
+## Live Hardhat demonstration
+
+The frontend runs a fixed scenario at /demo. Each POST starts a new in-memory Hardhat chain, verifies both token contracts and returns eight receipts. Gas is measured in the local EVM. There is no public RPC or external signing key. Each run is separate from the CXC ledger. The buyer retains three solar credits and burns one separate offset token. Refreshing discards the displayed receipts, so save the JSON to keep them.
+
+Run the first three npm commands below, then run `npm run dev`. Open /demo on localhost. Run `node demo.test.cjs` against a running server, or set CARBONX_URL to its HTTPS origin. Wait ten seconds after a previous demo before testing.
+
 ## Optional testnet setup
 
 1. Create a separate MetaMask account for testing. Never use a published Hardhat account on a shared network.
@@ -33,6 +39,6 @@ npm.cmd run chain:sepolia
 
 1. Push the project to your GitHub repository. In Render choose New, Blueprint and connect the repository containing render.yaml. Verify that both web services show Free before applying. Do not upgrade if you reach a limit.
 2. On the backend set MONGODB_URI from backend/.env, GROQ_API_KEY and ALLOWED_ORIGINS to the exact frontend origin without a trailing slash. Set MONGODB_DB_NAME if it differs from carbonx. The Blueprint generates JWT_SECRET. Allow the backend's Render outbound IPs in Atlas. Restrict the database user to this database.
-3. On the frontend set NEXT_PUBLIC_API_BASE to the backend HTTPS origin without /api or trailing slash. Set NEXT_PUBLIC_TEMPLATE_CLIENT_ID to your thirdweb client ID and GROQ_API_KEY as a server variable. Copy the four wallet settings from step 4. Never place RENDER_API_KEY or a wallet key in frontend variables.
+3. On the frontend set NEXT_PUBLIC_API_BASE to the backend HTTPS origin without /api or trailing slash. Set GROQ_API_KEY as a server variable. Omit Thirdweb, RPC and contract settings for the included demo. Only configure external wallet settings after deploying your own external contracts. Never place RENDER_API_KEY or a wallet key in frontend variables.
 4. If final service names are assigned after provisioning, correct both URLs and rebuild the frontend. Public Next.js settings are compiled at build time.
 5. Verify the backend /ready returns HTTP 200, then test signup, login and /marketplace in a fresh browser. Assign auditor or admin only to trusted users through a database administrator. Models use synthetic training data. Monitor memory during ML requests and expect cold starts.

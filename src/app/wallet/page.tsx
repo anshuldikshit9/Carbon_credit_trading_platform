@@ -146,7 +146,7 @@ export default function WalletPage(){
           <h1 className="text-4xl font-semibold tracking-tight mt-2">My wallet</h1></div>
         <div className="cx-switch">
           <button aria-pressed={!chain} onClick={()=>setChain(false)}>CXC demo</button>
-          <button aria-pressed={chain} onClick={()=>setChain(true)}>MetaMask</button>
+          {process.env.NEXT_PUBLIC_CONTRACT_ADDRESS && process.env.NEXT_PUBLIC_ERC20_ADDRESS ? <button aria-pressed={chain} onClick={()=>setChain(true)}>MetaMask</button> : <Link className="px-4 py-2 text-sm text-emerald-300" href="/demo">Hardhat demo ↗</Link>}
         </div>
       </div>
       {chain?<MetaMask/>:!w?<section className={panel}>

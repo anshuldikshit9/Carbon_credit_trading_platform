@@ -147,7 +147,7 @@ export default function ModernMarketplace() {
       const signerAddr = await signer.getAddress();
       const isAuthorized = await contract.authorizedIssuers(signerAddr);
       if (!isAuthorized) {
-        setTxStatus({ type: 'error', message: `⚠️ ${signerAddr.slice(0,10)}... is not authorized.\n\nSwitch to Hardhat Account #0: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\n(Import with private key: 0xac0974bec...2ff80)` });
+        setTxStatus({ type: 'error', message: 'Connect the authorized project issuer wallet.' });
         setMinting(false);
         return;
       }

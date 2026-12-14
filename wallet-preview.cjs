@@ -16,7 +16,7 @@ async function build(){
     page=page.slice(0,i)+value+page.slice(j);
   };
   cut('function MetaMask()', 'export default function WalletPage()', 'function MetaMask(){return null;}\n');
-  cut('<button aria-pressed={chain}', '</button>', '<button disabled>Offline preview');
+  page=page.replace(/\{process\.env\.NEXT_PUBLIC_CONTRACT_ADDRESS[^\n]+/, '<button disabled>Offline preview</button>');
   cut('<p>Guest activity stays here.', '</p>', '<p>Guest activity stays in this browser. Account sync and MetaMask are available in the full app.');
   page=page.replace('local?guest():(await account()??guest())','guest()')
            .replace('w.verified?await account(review):await guestTrade(review)','await guestTrade(review)');

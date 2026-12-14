@@ -29,10 +29,13 @@ services:
     runtime: node
     buildCommand: >-
       npm ci --include=dev --legacy-peer-deps &&
+      npm --prefix smart_contracts ci --include=dev &&
+      npm --prefix smart_contracts run build &&
+      node smart_contracts/scripts/receipt-demo.cjs > /dev/null &&
       node staff.test.cjs && node wallet.test.cjs && npm run build &&
       cp -r public .next/standalone/ &&
       cp -r .next/static .next/standalone/.next/
-    startCommand: HOSTNAME=0.0.0.0 node .next/standalone/server.js
+    startCommand: CARBONX_CONTRACTS_DIR="$PWD/smart_contracts" HOSTNAME=0.0.0.0 node .next/standalone/server.js
     healthCheckPath: /login
     envVars:
       - key: NODE_VERSION
@@ -40,14 +43,4 @@ services:
       - key: NEXT_PUBLIC_API_BASE
         sync: false
       - key: GROQ_API_KEY
-        sync: false
-      - key: NEXT_PUBLIC_TEMPLATE_CLIENT_ID
-        sync: false
-      - key: NEXT_PUBLIC_CHAIN_ID
-        sync: false
-      - key: NEXT_PUBLIC_RPC_URL
-        sync: false
-      - key: NEXT_PUBLIC_CONTRACT_ADDRESS
-        sync: false
-      - key: NEXT_PUBLIC_ERC20_ADDRESS
         sync: false

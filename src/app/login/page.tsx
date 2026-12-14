@@ -34,7 +34,7 @@ export default function Login() {
           <span className="text-xs text-zinc-500 dark:text-zinc-400">or</span>
           <div className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
         </div>
-        <InAppAuth />
+        {process.env.NEXT_PUBLIC_THIRDWEB_CLIENT_ID ? <InAppAuth /> : <Link className="text-emerald-400 text-center" href="/wallet">Try the guest wallet</Link>}
   <p className="text-sm text-center text-zinc-700 dark:text-zinc-300">Don't have an account? <Link href="/signup" className="text-indigo-600 dark:text-indigo-400">Sign Up</Link></p>
   <p className="text-xs text-zinc-500 dark:text-zinc-400">{status}</p>
       </form>
