@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ConnectButton } from "thirdweb/react";
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import ThemePicker from "./ThemePicker";
 import MegaMenu from "./MegaMenu";
 import AIToolsDropdown, { useAIToolsDropdown } from "./AIToolsDropdown";
 
@@ -27,7 +28,7 @@ export default function NavBar() {
 
 	return (
 		<header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-zinc-950/70 bg-zinc-950/80 border-b border-zinc-800">
-			<div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between gap-4">
+			<div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between gap-1 sm:gap-4">
 				<Link href="/" className="group inline-flex items-center gap-2">
 					<span className="relative inline-flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-indigo-500/80 to-fuchsia-500/80">
 						<span className="absolute inset-0 rounded-md blur-sm bg-indigo-400/50" />
@@ -37,7 +38,7 @@ export default function NavBar() {
 				</Link>
 
 				{/* Desktop Navigation */}
-				<nav className="hidden xl:flex items-center text-sm text-zinc-300 space-x-2 nav-links">
+				<nav className="hidden 2xl:flex items-center text-sm text-zinc-300 space-x-2 nav-links">
 					<button onClick={() => setOpen(true)} className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">Menu</button>
 					
 					{/* AI Tools Dropdown */}
@@ -67,12 +68,13 @@ export default function NavBar() {
 					<Link href="/audit" className="px-3 py-1.5 rounded-full hover:bg-zinc-800/60 transition-colors">Audit</Link>
 				</nav>
 
-				<div className="flex items-center gap-3">
+				<div className="flex items-center gap-1 sm:gap-3">
+					<ThemePicker />
 					<Link href="/wallet" className="rounded-full bg-emerald-300 px-4 py-2 font-semibold text-sm text-emerald-950 hover:bg-emerald-200">Wallet</Link>
                     {/* Mobile hamburger menu */}
 					<button 
 						onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-						className="xl:hidden p-2 rounded-lg hover:bg-zinc-800/60 transition-colors"
+						className="2xl:hidden p-2 rounded-lg hover:bg-zinc-800/60 transition-colors"
 						aria-label="Toggle menu"
 					>
 						<svg className="w-5 h-5 text-zinc-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -96,7 +98,7 @@ export default function NavBar() {
 
 			{/* Mobile Menu */}
 			{mobileMenuOpen && (
-				<div className="xl:hidden border-t border-zinc-800 bg-zinc-950/95 backdrop-blur max-h-[70vh] overflow-y-auto ai-tools-scroll">
+				<div className="2xl:hidden border-t border-zinc-800 bg-zinc-950/95 backdrop-blur max-h-[70vh] overflow-y-auto ai-tools-scroll">
 					<div className="px-4 py-4 space-y-2">
                         <Link href="/demo" className="block text-emerald-300">Hardhat demo</Link>
 						<button 
