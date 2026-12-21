@@ -1,5 +1,6 @@
 "use client";
-import { staff } from "@/lib/staff";
+import ReviewerPanel from "@/components/ReviewerPanel";
+import { staff, AccessError } from "@/lib/staff";
 
 import { useState, useEffect, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,11 +16,13 @@ export default function RiskGatePage() {
   const [result, setResult] = useState<any>(null);
   const [txForm, setTxForm] = useState({ user_id: "demo_user", tx_amount_usd: 1000, credit_quantity: 10, wallet_age_days: 30, tx_freq_24h: 1, m1_integrity_score: 80, m2_volatility_score: 30, m4_sustainability_risk: 20, m5_portfolio_risk: 25 });
 
+  const [access, setAccess] = useState<number>();
   const [error, setError] = useState("");
   const fetchData = useCallback(async () => {
     setHeld([]);
     setLoading(true);
     setError("");
+    setAccess(undefined);
     try {
       const response = await fetch((process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000") + "/api/risk/metrics");
       if (!response.ok) throw new Error("Risk metrics unavailable");
@@ -27,7 +30,7 @@ export default function RiskGatePage() {
       setMetrics(m?.data || null);
       const h = await staff("held");
       setHeld(h?.transactions || []);
-    } catch (e) { setError(e instanceof Error ? e.message : "Request failed"); }
+    } catch (e) { setAccess(e instanceof AccessError ? e.status : undefined); setError(e instanceof Error ? e.message : "Request failed"); }
     finally { setLoading(false); }
   }, []);
 
@@ -54,6 +57,7 @@ export default function RiskGatePage() {
       await staff("decision", { transaction_id: txId, decision });
       await fetchData();
     } catch (e) {
+      if (e instanceof AccessError) { setAccess(e.status); setHeld([]); }
       setError(e instanceof Error ? e.message : "Decision failed");
       setLoading(false);
     }
@@ -62,15 +66,10 @@ export default function RiskGatePage() {
   const riskColor = (level: string) => level === "high" ? "text-red-400" : level === "medium" ? "text-amber-400" : "text-emerald-400";
 
   return (
-    <main className="min-h-screen bg-zinc-950 p-8">
+    <main className="min-h-screen bg-zinc-950 px-4 py-10 sm:px-8">
       <div className="max-w-7xl mx-auto">
         <h1 className="text-3xl font-bold text-zinc-100 mb-8">Integration Risk Gate</h1>
-        <div className="flex flex-wrap gap-4 items-center mb-6 text-sm text-emerald-300">
-          {error && <span role="alert" className="text-amber-300">{error}</span>}
-          {error && <a href="/login" className="underline">Sign in</a>}
-          <button disabled={loading} onClick={fetchData}>Refresh</button>
-          <button onClick={() => staff("logout", {}).then(() => window.location.replace("/login")).catch(() => setError("Sign out failed. Please retry."))}>Sign out</button>
-        </div>
+        <ReviewerPanel page="/risk-gate" access={access} error={error} loading={loading} refresh={fetchData} />
 
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
           <Card className="bg-zinc-900 border-zinc-800"><CardContent><p className="text-zinc-400 text-xs mt-4">Total</p><p className="text-2xl font-bold text-zinc-100">{metrics?.total ?? 0}</p></CardContent></Card>

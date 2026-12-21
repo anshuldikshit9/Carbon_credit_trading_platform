@@ -1,5 +1,6 @@
 "use client";
-import { staff } from "@/lib/staff";
+import ReviewerPanel from "@/components/ReviewerPanel";
+import { staff, AccessError } from "@/lib/staff";
 
 import { useState, useEffect, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,17 +10,19 @@ export default function AuditPage() {
   const [stats, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
+  const [access, setAccess] = useState<number>();
   const [error, setError] = useState("");
   const fetchData = useCallback(async () => {
     setEvents([]);
     setStats(null);
     setLoading(true);
     setError("");
+    setAccess(undefined);
     try {
       const [h, s] = await Promise.all([staff("history"), staff("stats")]);
       setEvents(h?.events || []);
       setStats(s?.data || null);
-    } catch (e) { setError(e instanceof Error ? e.message : "Request failed"); }
+    } catch (e) { setAccess(e instanceof AccessError ? e.status : undefined); setError(e instanceof Error ? e.message : "Request failed"); }
     finally { setLoading(false); }
   }, []);
 
@@ -33,15 +36,10 @@ export default function AuditPage() {
   };
 
   return (
-    <main className="min-h-screen bg-zinc-950 p-8">
+    <main className="min-h-screen bg-zinc-950 px-4 py-10 sm:px-8">
       <div className="max-w-7xl mx-auto">
         <h1 className="text-3xl font-bold text-zinc-100 mb-8">Audit Trail</h1>
-        <div className="flex flex-wrap gap-4 items-center mb-6 text-sm text-emerald-300">
-          {error && <span role="alert" className="text-amber-300">{error}</span>}
-          {error && <a href="/login" className="underline">Sign in</a>}
-          <button disabled={loading} onClick={fetchData}>Refresh</button>
-          <button onClick={() => staff("logout", {}).then(() => window.location.replace("/login")).catch(() => setError("Sign out failed. Please retry."))}>Sign out</button>
-        </div>
+        <ReviewerPanel page="/audit" access={access} error={error} loading={loading} refresh={fetchData} />
 
         {stats && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -52,7 +50,7 @@ export default function AuditPage() {
           </div>
         )}
 
-        <Card className="bg-zinc-900 border-zinc-800">
+        {!loading && !error && <Card className="bg-zinc-900 border-zinc-800">
           <CardHeader><CardTitle className="text-zinc-100">Event Log</CardTitle></CardHeader>
           <CardContent>
             {loading ? <p className="text-zinc-500">Loading...</p> : events.length === 0 ? <p className="text-zinc-500">No audit events recorded yet</p> : (
@@ -70,7 +68,7 @@ export default function AuditPage() {
               </div>
             )}
           </CardContent>
-        </Card>
+        </Card>}
       </div>
     </main>
   );

@@ -112,3 +112,59 @@ html {
 		@apply rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900;
 	}
 }
+
+
+/* CarbonX palettes */
+:root {
+  --cx-base:#080f10; --cx-surface:#10201f; --cx-line:#28413b;
+  --cx-accent:#78edc1; --cx-end:#4cbdaa; --cx-ink:#062820;
+}
+html[data-cx="Ocean"] {
+  --cx-base:#070f20; --cx-surface:#101f39; --cx-line:#294261;
+  --cx-accent:#83e1ff; --cx-end:#739fff; --cx-ink:#061d36;
+}
+html[data-cx="Orchid"] {
+  --cx-base:#130d1c; --cx-surface:#24182f; --cx-line:#483451;
+  --cx-accent:#e6b4ff; --cx-end:#ff94bc; --cx-ink:#2a1035;
+}
+html.dark body, html.dark .bg-zinc-950, html.dark .dark\:bg-zinc-950,
+html.dark .bg-black, html.dark .cx-wallet {
+  background-color:var(--cx-base);
+}
+html.dark body, html.dark main.bg-zinc-950, html.dark .cx-wallet {
+  background-image:radial-gradient(ellipse at 12% 0%,var(--cx-surface),transparent 55%);
+}
+html.dark header.sticky {background:color-mix(in srgb,var(--cx-base) 93%,transparent)}
+html.dark :is(.bg-zinc-900,.dark\:bg-zinc-900,.cx-card,.cx-panel,.card) {background-color:var(--cx-surface)}
+html.dark :is(.border-zinc-800,.dark\:border-zinc-800,.cx-panel) {border-color:var(--cx-line)}
+html.dark :is(.text-emerald-300,.cx-caption) {color:var(--cx-accent)}
+html.dark :is(.bg-emerald-300,.btn-primary,.cx-balance,.cx-action) {
+  background:linear-gradient(115deg,var(--cx-accent),var(--cx-end));
+  color:var(--cx-ink);
+}
+.cx-review {
+  display:flex; align-items:center; flex-wrap:wrap; gap:1.25rem;
+  margin-bottom:2rem; padding:clamp(1.25rem,4vw,2.75rem); border:1px solid var(--cx-line);
+  border-radius:1.5rem; background:linear-gradient(110deg,var(--cx-surface),var(--cx-base));
+  box-shadow:0 16px 48px #0002;
+}
+.cx-review h2 {font-weight:650;font-size:1.35rem;letter-spacing:-.025em}
+.cx-review p {color:#c0c7d3;max-width:52ch;line-height:1.6;margin-top:.25rem}
+.cx-emblem,.cx-picker,.cx-outline,.cx-action {
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  min-height:42px;padding:.65rem 1.1rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  color:var(--cx-accent);border:1px solid var(--cx-line);background:var(--cx-surface);
+}
+.cx-emblem {width:56px;height:56px;padding:0;border-radius:18px;background:var(--cx-base)}
+.cx-controls {display:flex;gap:.75rem;flex-wrap:wrap;margin-left:auto}
+.cx-action {padding-inline:1.65rem;border:0}
+.cx-picker {position:relative;padding:.5rem .8rem;min-width:40px}
+.cx-picker select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.cx-picker option {background:var(--cx-surface);color:white}
+:is(.cx-action,.cx-outline,.cx-picker,.btn-primary):hover {filter:brightness(1.14)}
+.cx-picker:focus-within,.cx-action:focus-visible,.cx-outline:focus-visible {outline:2px solid var(--cx-accent);outline-offset:4px}
+@media(max-width:640px) {
+  .cx-controls,.cx-controls .cx-action {width:100%}
+  .cx-picker {padding:.4rem}
+  header.sticky a[href="/wallet"] {padding-inline:.65rem}
+}
