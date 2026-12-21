@@ -1,273 +1,60 @@
-## 📑 Table of Contents
+# CarbonX | Carbon Credit Trading Platform
 
+CarbonX is a full-stack carbon-credit trading simulator with portfolio tracking, credit retirement, analytics, and a Solidity/Hardhat settlement demo. The project connects a Next.js and TypeScript interface to a FastAPI backend and MongoDB persistence layer; smart-contract interactions provide a local blockchain workflow for demonstration.
 
-- [🌱 CarbonX - AI-Powered Carbon Credit Trading Platform](#-carbonx---ai-powered-carbon-credit-trading-platform)
-- [🚀 Live Demo](#-live-demo)
-- [✨ Features](#-features)
-  - [🤖 AI-Powered Tools](#-ai-powered-tools)
-  - [💹 Carbon Trading & Finance](#-carbon-trading--finance)
-  - [🌐 Web3 & Blockchain](#-web3--blockchain)
-  - [🎨 User Experience](#-user-experience)
-- [🛠️ Technology Stack](#️-technology-stack)
-  - [Frontend](#frontend)
-  - [AI & Backend](#ai--backend)
-  - [Blockchain & Web3](#blockchain--web3)
-  - [DevOps & Deployment](#devops--deployment)
-- [🚀 Quick Start](#-quick-start)
-  - [Option 1: Docker](#option-1-docker-recommended)
-  - [Option 2: Manual Setup](#option-2-manual-setup)
-- [📱 Application Structure](#-application-structure)
-- [🤖 AI Features](#-ai-features)
-  - [Carbon Calculator](#carbon-calculator)
-  - [Plastic Footprint Analyzer](#plastic-footprint-analyzer)
-  - [Event Planner](#event-planner)
-  - [Chatbot Assistant](#chatbot-assistant)
-- [🔗 API Documentation](#-api-documentation)
-- [🌍 Environmental Impact](#-environmental-impact)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
-- [👨‍💻 Developer](#-developer)
-- [🙏 Acknowledgments](#-acknowledgments)
-- [📊 Project Stats](#-project-stats)
-- [✨ Contributors](#-contributors)
+**Live app:** [Open CarbonX](https://carbonx-frontend.onrender.com/wallet) · **Source:** [GitHub repository](https://github.com/anshuldikshit9/Carbon_credit_trading_platform)
 
-# 🌱 CarbonX - AI-Powered Carbon Credit Trading Platform
+> CarbonX is an educational simulator. Credits, prices, wallet balances, and settlement flows are demonstration data and are not connected to a regulated carbon registry or a production exchange. The Hardhat path demonstrates contract-backed transactions; it is not a production financial service.
 
-> **Next-generation sustainability platform combining AI tools, carbon credit trading, and blockchain technology for environmental impact management.**
+## What it demonstrates
 
-[![Next.js](https://img.shields.io/badge/Next.js-14.2.5-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
-[![Google AI](https://img.shields.io/badge/Google_AI-Gemini-4285F4?style=for-the-badge&logo=google)](https://ai.google.dev/)
+- **Trading workflow:** browse available credits, review a purchase, record a transaction, and view resulting portfolio activity.
+- **Wallet and retirement:** inspect a demo wallet, track credit holdings, retire credits, and review retirement receipts and transaction activity.
+- **Backend persistence:** FastAPI endpoints coordinate application workflows with MongoDB-backed records.
+- **Analytics:** portfolio and market views summarize activity; ANN-based price prediction and Isolation Forest anomaly scoring are included as experimental analytics.
+- **Blockchain integration:** Solidity contracts and Hardhat support a local settlement demonstration, with MetaMask activity exposed where configured.
+- **Deployment:** the frontend and backend are deployed as separate Render services.
 
-## 🚀 Live Demo
+## Architecture
 
-**🔗 [Visit CarbonX Platform](http://localhost:3000)** *(Running locally)*
+Next.js / TypeScript UI
+        | REST/JSON
+        v
+FastAPI service ----- MongoDB
+        |
+        +----- Hardhat / Solidity settlement demo
 
-## ✨ Features
+The frontend owns the user-facing marketplace, wallet, and portfolio screens. The API handles application and transaction workflows. MongoDB stores the application-side records, while the local Hardhat environment is used to demonstrate contract interactions.
 
-### 🤖 AI-Powered Tools
-- **AI Carbon Calculator** - Instant carbon footprint analysis with emission calculations and credit recommendations
-- **AI Plastic Footprint** - Smart plastic waste analysis with reduction strategies and sustainable alternatives  
-- **Sustainable Event Planner** - AI-powered eco-friendly event planning with carbon tracking
-- **FAQ Chatbot** - Intelligent assistant powered by Google Gemini AI for instant platform support
+## Technology
 
-### 💹 Carbon Trading & Finance
-- **Secure Trading Platform** - Buy and sell verified carbon credits from certified projects
-- **Portfolio Management** - Track carbon credit investments and environmental impact
-- **Real-time Analytics** - Live market data and sustainability metrics
-- **Cryptocurrency Integration** - Support for carbon-related crypto investments and green tokens
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js, React, TypeScript, Tailwind CSS |
+| API | Python, FastAPI, REST/JSON |
+| Persistence | MongoDB |
+| Smart contracts | Solidity, Hardhat, MetaMask integration |
+| Analytics | ANN-based price prediction, Isolation Forest anomaly detection |
+| Deployment | Render (frontend and backend services) |
 
-### 🌐 Web3 & Blockchain
-- **Smart Contracts** - Ethereum-based carbon credit tokenization and trading
-- **MetaMask Integration** - Secure wallet connectivity and transaction management
-- **ThirdWeb Integration** - Simplified Web3 development and deployment
+## Repository map
 
-### 🎨 User Experience
-- **Modern Dark Theme** - Professional, accessible design with smooth animations
-- **Responsive Design** - Optimized for desktop, tablet, and mobile devices
-- **Interactive Navigation** - Mega menu with organized feature categories
-- **Developer Hub** - Real-time GitHub integration with contribution charts
+- src/: Next.js application routes and shared frontend modules.
+- backend/: FastAPI application and API-side data workflows.
+- smart_contracts/: Solidity and Hardhat demo contracts and scripts.
+- contracts/: contract-related project material.
+- docker-compose.dev.yml, docker-compose.yml: container-based development configurations.
+- FREE_DEPLOY.md, DEVELOPMENT_GUIDE.md, and DOCKER_SETUP.md: deployment and local development notes.
 
-## 🛠️ Technology Stack
+## Run locally
 
-### Frontend
-- **Framework**: Next.js 14.2.5 with App Router
-- **Language**: TypeScript 5.0
-- **Styling**: Tailwind CSS 3.4 + Framer Motion
-- **UI Components**: Lucide React Icons + Custom Components
+Use the repository's maintained setup guides because the frontend, API, database, and contract demo have separate configuration requirements:
 
-### AI & Backend
-- **AI Integration**: Google Generative AI (Gemini 1.5-flash)
-- **Backend**: Next.js API Routes + FastAPI (Python)
-- **Database**: PostgreSQL (planned)
-- **Authentication**: NextAuth.js
+1. Follow [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md) for the current manual setup.
+2. Follow [DOCKER_SETUP.md](DOCKER_SETUP.md) for the container-based workflow.
+3. Configure local environment values from [.env.example](.env.example). Keep secrets out of source control.
+4. For the standalone Hardhat settlement demonstration, see the scripts and notes under smart_contracts/ and FREE_DEPLOY.md.
 
-### Blockchain & Web3
-- **Blockchain**: Ethereum + EVM-compatible networks
-- **Smart Contracts**: Solidity + Hardhat
-- **Web3 Library**: ThirdWeb + Ethers.js
-- **Wallet**: MetaMask integration
+## Scope
 
-### DevOps & Deployment
-- **Containerization**: Docker + Docker Compose
-- **Development**: Hot reload for all services
-- **Production**: Multi-stage builds with optimization
-- **Orchestration**: Service networking and health checks
-
-## 🚀 Quick Start
-
-### Option 1: Docker (Recommended)
-
-**Prerequisites**: Docker and Docker Compose
-
-```bash
-# Clone repository
-git clone https://github.com/AkshitTiwarii/carbonx.git
-cd carbonx
-
-# Set up environment
-cp .env.example .env.local
-# Add your API keys to .env.local
-
-# Start entire stack
-docker-compose -f docker-compose.dev.yml up -d
-
-# Access application
-open http://localhost:3000
-```
-
-### Option 2: Manual Setup
-
-**Prerequisites**: Node.js 18+, Python 3.8+
-
-1. **Install dependencies**
-```bash
-npm install
-cd backend && pip install -r requirements.txt
-cd ../smart_contracts && npm install
-```
-
-2. **Set up environment**
-```bash
-cp .env.example .env.local
-# Add your API keys
-```
-
-3. **Start services**
-```bash
-# Terminal 1: Blockchain
-cd smart_contracts && npx hardhat node
-
-# Terminal 2: Backend
-cd backend && uvicorn main:app --reload
-
-# Terminal 3: Frontend
-npm run dev
-```
-
-## 📱 Application Structure
-
-```
-carbonx/
-├── src/
-│   ├── app/                    # Next.js App Router pages
-│   │   ├── ai-calculator/      # AI Carbon Calculator
-│   │   ├── plastic-calculator/ # AI Plastic Footprint
-│   │   ├── event-planner/      # Sustainable Event Planner
-│   │   ├── faqs/              # FAQ with AI Chatbot
-│   │   ├── developer/         # Developer Hub
-│   │   ├── trading/           # Carbon Credit Trading
-│   │   ├── portfolio/         # Investment Portfolio
-│   │   └── api/               # API Routes
-│   ├── components/            # Reusable UI Components
-│   ├── hooks/                 # Custom React Hooks
-│   ├── lib/                   # Utility Libraries
-│   └── types/                 # TypeScript Definitions
-├── smart_contracts/           # Ethereum Smart Contracts
-├── backend/                   # Python FastAPI Backend
-└── public/                    # Static Assets
-```
-
-## 🤖 AI Features
-
-### Carbon Calculator
-- Real-time emission calculations using AI models
-- Personalized carbon credit recommendations
-- Integration with verified offset projects
-
-### Plastic Footprint Analyzer
-- Comprehensive plastic waste impact analysis
-- AI-powered reduction strategy suggestions
-- Sustainable product alternative recommendations
-
-### Event Planner
-- Sustainable event planning with AI assistance
-- Carbon footprint estimation for events
-- Eco-friendly vendor and location suggestions
-
-### Chatbot Assistant
-- 24/7 platform support powered by Google Gemini
-- Comprehensive knowledge base about CarbonX features
-- Natural language understanding for user queries
-
-## 🔗 API Documentation
-
-### AI Calculator API
-```typescript
-POST /api/ai-calculator
-Content-Type: application/json
-
-{
-  "transport": "car",
-  "energy": "electricity",
-  "waste": "recycling",
-  "consumption": "moderate"
-}
-```
-
-### Trading API
-```typescript
-GET /api/trading/prices
-Response: Array of carbon credit prices and market data
-```
-
-### Portfolio API
-```typescript
-GET /api/crypto/prices?category=all
-Response: Real-time cryptocurrency and carbon token prices
-```
-
-## 🌍 Environmental Impact
-
-CarbonX is committed to sustainability:
-- **Carbon Neutral Platform**: All operations offset through verified projects
-- **Transparency**: Open-source codebase and public impact metrics
-- **Education**: Free tools and resources for carbon footprint awareness
-- **Innovation**: Advancing Web3 solutions for environmental challenges
-
-## 🤝 Contributing
-
-We welcome contributions from the community! Whether you're fixing bugs, adding features, or improving documentation, your help is appreciated.
-
-### Quick Start for Contributors
-
-1. **Fork the repository**
-2. **Create a feature branch** (`git checkout -b feature/amazing-feature`)
-3. **Commit your changes** (`git commit -m 'Add amazing feature'`)
-4. **Push to the branch** (`git push origin feature/amazing-feature`)
-5. **Open a Pull Request**
-
-For detailed contribution guidelines, code standards, and best practices, please read our [**Contributing Guide**](CONTRIBUTING.md).
-
-### Development Guidelines
-- Follow TypeScript best practices
-- Use Tailwind CSS for styling
-- Write tests for new features
-- Update documentation as needed
-- Create an issue before working on major features
-
-## 📄 License
-
-This project is licensed under the **MIT License** - see the [LICENSE.md](LICENSE.md) file for full details.
-
-You are free to use, modify, and distribute this project in accordance with the license terms.
-
-## 🙏 Acknowledgments
-
-- [Google AI](https://ai.google.dev/) for Gemini AI integration
-- [Vercel](https://vercel.com/) for Next.js framework
-- [Tailwind CSS](https://tailwindcss.com/) for styling system
-- Open source carbon data providers and environmental organizations
-
-## 📊 Project Stats
-
-- **Languages**: TypeScript, Python, Solidity
-- **Framework**: Next.js 14 with App Router  
-- **AI Integration**: Google Gemini 1.5-flash
-- **Blockchain**: Ethereum smart contracts
-- **UI/UX**: Modern dark theme with responsive design
-
----
-</div>
-
+This repository is a portfolio and learning project. Prediction and anomaly outputs are model-driven demonstrations rather than audited market signals. Contract and database records are not proof of real-world carbon-credit ownership or retirement. Review the current deployment and configuration guides before running the services.
