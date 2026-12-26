@@ -127,18 +127,18 @@ html[data-cx="Orchid"] {
   --cx-base:#130d1c; --cx-surface:#24182f; --cx-line:#483451;
   --cx-accent:#e6b4ff; --cx-end:#ff94bc; --cx-ink:#2a1035;
 }
-html.dark body, html.dark .bg-zinc-950, html.dark .dark\:bg-zinc-950,
-html.dark .bg-black, html.dark .cx-wallet {
+html.dark body, html.dark [class~="bg-zinc-950"], html.dark [class~="dark:bg-zinc-950"],
+html.dark [class~="bg-black"], html.dark .cx-wallet {
   background-color:var(--cx-base);
 }
-html.dark body, html.dark main.bg-zinc-950, html.dark .cx-wallet {
+html.dark body, html.dark main[class~="bg-zinc-950"], html.dark .cx-wallet {
   background-image:radial-gradient(ellipse at 12% 0%,var(--cx-surface),transparent 55%);
 }
 html.dark header.sticky {background:color-mix(in srgb,var(--cx-base) 93%,transparent)}
-html.dark :is(.bg-zinc-900,.dark\:bg-zinc-900,.cx-card,.cx-panel,.card) {background-color:var(--cx-surface)}
-html.dark :is(.border-zinc-800,.dark\:border-zinc-800,.cx-panel) {border-color:var(--cx-line)}
-html.dark :is(.text-emerald-300,.cx-caption) {color:var(--cx-accent)}
-html.dark :is(.bg-emerald-300,.btn-primary,.cx-balance,.cx-action) {
+html.dark :is([class~="bg-zinc-900"],[class~="dark:bg-zinc-900"],.cx-card,.cx-panel,.card) {background-color:var(--cx-surface)}
+html.dark :is([class~="border-zinc-800"],[class~="dark:border-zinc-800"],.cx-panel) {border-color:var(--cx-line)}
+html.dark :is([class~="text-emerald-300"],.cx-caption) {color:var(--cx-accent)}
+html.dark :is([class~="bg-emerald-300"],.btn-primary,.cx-balance,.cx-action) {
   background:linear-gradient(115deg,var(--cx-accent),var(--cx-end));
   color:var(--cx-ink);
 }
