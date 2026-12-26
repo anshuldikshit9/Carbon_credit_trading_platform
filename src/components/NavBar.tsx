@@ -29,13 +29,13 @@ export default function NavBar() {
 	return (
 		<header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-zinc-950/70 bg-zinc-950/80 border-b border-zinc-800">
 			<div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between gap-1 sm:gap-4">
-				<Link href="/" className="group inline-flex items-center gap-2">
+				<button type="button" onClick={() => { setMobileMenuOpen(false); setOpen(true); }} aria-label="Open VerdiLedger menu" aria-expanded={open} className="group inline-flex items-center gap-2">
 					<span className="relative inline-flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-indigo-500/80 to-fuchsia-500/80">
 						<span className="absolute inset-0 rounded-md blur-sm bg-indigo-400/50" />
 						<span className="relative h-2 w-2 rounded-sm bg-white/95" />
 					</span>
 					<span className="font-semibold tracking-tight text-zinc-100">VerdiLedger</span>
-				</Link>
+				</button>
 
 				{/* Desktop Navigation */}
 				<nav className="hidden 2xl:flex items-center text-sm text-zinc-300 space-x-2 nav-links">
