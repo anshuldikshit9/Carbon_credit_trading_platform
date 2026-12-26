@@ -1,6 +1,6 @@
-# CarbonX Frontend
+# VerdiLedger Frontend
 
-This is the Next.js frontend for the CarbonX AI + Web3 Powered Carbon Credit Exchange Platform.
+This is the Next.js frontend for the VerdiLedger AI + Web3 Powered Carbon Credit Exchange Platform.
 
 ## Features
 - Modern landing page with project vision

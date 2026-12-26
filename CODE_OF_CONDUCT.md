@@ -1,7 +1,7 @@
 # Code of Conduct
 
 ## 1. Our mission  
-At CarbonX we’re building an inclusive, constructive open-source platform for sustainability, AI, web3, and carbon-credit innovation. We believe everyone brings value, regardless of experience level, background, or identity.  
+At VerdiLedger we’re building an inclusive, constructive open-source platform for sustainability, AI, web3, and carbon-credit innovation. We believe everyone brings value, regardless of experience level, background, or identity.  
 We want discussions and contributions to be friendly, respectful, and focused on solving real problems.  
 
 ## 2. Scope  
@@ -46,10 +46,10 @@ If you witness or experience unacceptable behaviour:
    - If relevant, any supporting evidence (screenshots, links to discussion).  
 3. The maintainers will review your report, keep it confidential, and respond in a timely manner.
 
-If the maintainers are unavailable or you feel uncomfortable contacting them directly, you may escalate by emailing conduct@carbonx.org (monitored by a neutral third party).  
+If you cannot reach a maintainer, contact the repository owner privately through their GitHub profile.  
 
 ## 7. Attribution  
-This Code of Conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 2.1, with modifications to fit the CarbonX community.
+This Code of Conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 2.1, with modifications to fit the VerdiLedger community.
 
 ---
 

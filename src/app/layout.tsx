@@ -9,7 +9,7 @@ import WelcomeModal from "../components/WelcomeModal";
 
 
 export const metadata: Metadata = {
-  title: "CarbonX | AI + Web3 Carbon Credit Exchange",
+  title: "VerdiLedger | Carbon Credit Trading",
   description: "Buy, sell, and offset carbon credits with AI and blockchain.",
   icons: {
     icon: "/favicon-v2.ico",

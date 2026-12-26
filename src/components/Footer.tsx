@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 w-full">
             {/* Copyright */}
             <p className="text-sm text-zinc-600 dark:text-zinc-400 text-center md:text-left">
-              © {new Date().getFullYear()} CarbonX. All rights reserved.
+              © {new Date().getFullYear()} VerdiLedger. All rights reserved.
             </p>
 
             {/* Navigation Links */}
