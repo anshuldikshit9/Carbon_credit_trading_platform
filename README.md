@@ -1,10 +1,10 @@
-# CarbonX | Carbon Credit Trading Platform
+# VerdiLedger | Carbon Credit Trading Platform
 
-CarbonX is a full-stack carbon-credit trading simulator with portfolio tracking, credit retirement, analytics, and a Solidity/Hardhat settlement demo. The project connects a Next.js and TypeScript interface to a FastAPI backend and MongoDB persistence layer; smart-contract interactions provide a local blockchain workflow for demonstration.
+VerdiLedger is a full-stack carbon-credit trading simulator with portfolio tracking, credit retirement, analytics, and a Solidity/Hardhat settlement demo. The project connects a Next.js and TypeScript interface to a FastAPI backend and MongoDB persistence layer; smart-contract interactions provide a local blockchain workflow for demonstration.
 
-**Live app:** [Open CarbonX](https://carbonx-frontend.onrender.com/wallet) · **Source:** [GitHub repository](https://github.com/anshuldikshit9/Carbon_credit_trading_platform)
+**Live app:** [Open VerdiLedger](https://carbonx-frontend.onrender.com/wallet) · **Source:** [GitHub repository](https://github.com/anshuldikshit9/VerdiLedger)
 
-> CarbonX is an educational simulator. Credits, prices, wallet balances, and settlement flows are demonstration data and are not connected to a regulated carbon registry or a production exchange. The Hardhat path demonstrates contract-backed transactions; it is not a production financial service.
+> VerdiLedger is an educational simulator. Credits, prices, wallet balances, and settlement flows are demonstration data and are not connected to a regulated carbon registry or a production exchange. The Hardhat path demonstrates contract-backed transactions; it is not a production financial service.
 
 ## What it demonstrates
 
