@@ -141,7 +141,7 @@ export default function ToucanIntegratedMarketplace() {
         retireAmount,
         selectedProject.id, // In real implementation, this would be the TCO2 token address
         userAddress || 'Anonymous',
-        retireMessage || 'Carbon footprint offset via CarbonX'
+        retireMessage || 'Carbon footprint offset via VerdiLedger'
       );
       
       if (retirement) {
@@ -167,7 +167,7 @@ export default function ToucanIntegratedMarketplace() {
       const offsetHash = await toucanService.offsetCarbon(
         amount,
         'USDC',
-        'One-click carbon offset via CarbonX'
+        'One-click carbon offset via VerdiLedger'
       );
       
       if (offsetHash) {
@@ -198,7 +198,7 @@ export default function ToucanIntegratedMarketplace() {
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-zinc-100 mb-4">
-            🌱 CarbonX × Toucan Protocol
+            🌱 VerdiLedger × Toucan Protocol
           </h1>
           <p className="text-xl text-zinc-400 mb-4">
             Real carbon credits powered by blockchain technology

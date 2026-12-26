@@ -59,7 +59,7 @@ export default function Demo() {
   return <div className="min-h-screen bg-[#091310] text-zinc-100 px-5 py-10">
     <div className="max-w-4xl mx-auto">
       <div className="flex items-center justify-between text-emerald-300">
-        <Link href="/" className="flex gap-2 font-semibold"><Blocks/> CarbonX</Link>
+        <Link href="/" className="flex gap-2 font-semibold"><Blocks/> VerdiLedger</Link>
         <Link href="/wallet">CXC wallet ↗</Link>
       </div>
       <div className="my-10 rounded-3xl border border-emerald-200/20 bg-gradient-to-br from-emerald-900/50 to-transparent p-6 sm:p-10">

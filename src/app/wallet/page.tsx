@@ -42,7 +42,7 @@ function Receipt({entry:e}:{entry:Entry}){
       {e.risk && <div className="cx-pair"><span>Model risk estimate</span>{e.risk}</div>}
       {e.hash && <p className="text-xs text-zinc-400 break-all">Ledger signature · {e.hash}</p>}
       {e.action==='retire' && <button className="text-emerald-300 underline" onClick={()=>{
-        const content=['CARBONX • SIMULATED RETIREMENT',name,fmt(e.quantity)+' tCO₂e',e.at,'Receipt '+e.id,'No verified offset or environmental claim.',e.hash||'Browser demo'].join('\n');
+        const content=['VERDILEDGER • SIMULATED RETIREMENT',name,fmt(e.quantity)+' tCO₂e',e.at,'Receipt '+e.id,'No verified offset or environmental claim.',e.hash||'Browser demo'].join('\n');
         const url=URL.createObjectURL(new Blob([content],{type:'text/plain'}));
         const a=document.createElement('a'); a.href=url;a.download='retirement-'+e.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       }}>Download simulated certificate</button>}
@@ -142,7 +142,7 @@ export default function WalletPage(){
   return <div className="cx-wallet">
     <div className="mx-auto max-w-6xl px-4 py-9 sm:py-14">
       <div className="flex flex-wrap justify-between items-center gap-5 mb-7">
-        <div><div className="cx-caption flex items-center gap-2"><WalletCards size={16}/> CarbonX</div>
+        <div><div className="cx-caption flex items-center gap-2"><WalletCards size={16}/> VerdiLedger</div>
           <h1 className="text-4xl font-semibold tracking-tight mt-2">My wallet</h1></div>
         <div className="cx-switch">
           <button aria-pressed={!chain} onClick={()=>setChain(false)}>CXC demo</button>

@@ -21,20 +21,20 @@ const FAQ_DATA: FAQ[] = [
   {
     id: '1',
     category: 'Getting Started',
-    question: 'What is CarbonX?',
-    answer: 'CarbonX is a comprehensive platform for carbon credit trading, sustainability tracking, and environmental impact management. We provide AI-powered tools to help individuals and businesses calculate, track, and offset their carbon footprint while participating in the carbon credit marketplace.'
+    question: 'What is VerdiLedger?',
+    answer: 'VerdiLedger is a comprehensive platform for carbon credit trading, sustainability tracking, and environmental impact management. We provide AI-powered tools to help individuals and businesses calculate, track, and offset their carbon footprint while participating in the carbon credit marketplace.'
   },
   {
     id: '2',
     category: 'Getting Started',
-    question: 'How do I get started with CarbonX?',
+    question: 'How do I get started with VerdiLedger?',
     answer: 'Getting started is easy! Simply create an account, connect your wallet (MetaMask recommended), and explore our AI-powered tools like the Carbon Calculator and Event Planner. You can start tracking your carbon footprint immediately and begin trading carbon credits.'
   },
   {
     id: '3',
     category: 'AI Tools',
-    question: 'What AI tools does CarbonX offer?',
-    answer: 'CarbonX offers several AI-powered tools: AI Carbon Calculator for emission analysis, AI Plastic Footprint calculator for plastic waste tracking, Sustainable Event Planner for eco-friendly event management, and a coming-soon Sustainability Chat for personalized advice.'
+    question: 'What AI tools does VerdiLedger offer?',
+    answer: 'VerdiLedger offers several AI-powered tools: AI Carbon Calculator for emission analysis, AI Plastic Footprint calculator for plastic waste tracking, Sustainable Event Planner for eco-friendly event management, and a coming-soon Sustainability Chat for personalized advice.'
   },
   {
     id: '4',
@@ -45,8 +45,8 @@ const FAQ_DATA: FAQ[] = [
   {
     id: '5',
     category: 'Trading',
-    question: 'How does carbon credit trading work on CarbonX?',
-    answer: 'CarbonX provides a secure marketplace for buying and selling verified carbon credits. Our platform connects you with certified carbon offset projects, provides real-time pricing, and handles all transaction security through blockchain technology.'
+    question: 'How does carbon credit trading work on VerdiLedger?',
+    answer: 'VerdiLedger provides a secure marketplace for buying and selling verified carbon credits. Our platform connects you with certified carbon offset projects, provides real-time pricing, and handles all transaction security through blockchain technology.'
   },
   {
     id: '6',
@@ -64,30 +64,30 @@ const FAQ_DATA: FAQ[] = [
     id: '8',
     category: 'Portfolio',
     question: 'Can I track cryptocurrency investments related to carbon credits?',
-    answer: 'Yes! CarbonX integrates with major crypto platforms to track carbon-related cryptocurrency investments, green tokens, and environmental blockchain projects alongside traditional carbon credits.'
+    answer: 'Yes! VerdiLedger integrates with major crypto platforms to track carbon-related cryptocurrency investments, green tokens, and environmental blockchain projects alongside traditional carbon credits.'
   },
   {
     id: '9',
     category: 'Technology',
-    question: 'What blockchain technology does CarbonX use?',
-    answer: 'CarbonX is built on Ethereum and uses smart contracts for secure, transparent carbon credit transactions. We also integrate with other EVM-compatible networks and use IPFS for decentralized data storage.'
+    question: 'What blockchain technology does VerdiLedger use?',
+    answer: 'VerdiLedger is built on Ethereum and uses smart contracts for secure, transparent carbon credit transactions. We also integrate with other EVM-compatible networks and use IPFS for decentralized data storage.'
   },
   {
     id: '10',
     category: 'Technology',
-    question: 'Is my data secure on CarbonX?',
+    question: 'Is my data secure on VerdiLedger?',
     answer: 'Absolutely. We use enterprise-grade security including end-to-end encryption, secure wallet connections, and never store your private keys. All personal data is encrypted and stored according to GDPR and SOC 2 Type II standards.'
   },
   {
     id: '11',
     category: 'Sustainability',
-    question: 'How does CarbonX help with sustainability goals?',
-    answer: 'CarbonX provides comprehensive sustainability management through carbon footprint tracking, offset purchasing, sustainable alternative recommendations, and detailed impact analytics to help you achieve net-zero goals.'
+    question: 'How does VerdiLedger help with sustainability goals?',
+    answer: 'VerdiLedger provides comprehensive sustainability management through carbon footprint tracking, offset purchasing, sustainable alternative recommendations, and detailed impact analytics to help you achieve net-zero goals.'
   },
   {
     id: '12',
     category: 'Sustainability',
-    question: 'What sustainable alternatives does CarbonX recommend?',
+    question: 'What sustainable alternatives does VerdiLedger recommend?',
     answer: 'Our platform recommends eco-friendly alternatives across various categories including renewable energy options, sustainable transportation, green products, and carbon-neutral services based on your specific needs and location.'
   }
 ];
@@ -102,7 +102,7 @@ export default function Page() {
     {
       id: '1',
       type: 'bot',
-      message: 'Hi! I\'m your CarbonX assistant. I can help answer questions about our platform, AI tools, carbon trading, and sustainability features. What would you like to know?',
+      message: 'Hi! I\'m your VerdiLedger assistant. I can help answer questions about our platform, AI tools, carbon trading, and sustainability features. What would you like to know?',
       timestamp: new Date()
     }
   ]);
@@ -139,7 +139,7 @@ export default function Page() {
         },
         body: JSON.stringify({
           message: inputMessage.trim(),
-          context: 'CarbonX FAQ Support'
+          context: 'VerdiLedger FAQ Support'
         }),
       });
 
@@ -182,7 +182,7 @@ export default function Page() {
             Frequently Asked Questions
           </h1>
           <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
-            Find answers to common questions about CarbonX platform, AI tools, carbon trading, and sustainability features.
+            Find answers to common questions about VerdiLedger platform, AI tools, carbon trading, and sustainability features.
           </p>
         </div>
 
@@ -247,8 +247,8 @@ export default function Page() {
             <div className="flex items-center gap-3">
               <Bot className="w-6 h-6" />
               <div>
-                <h3 className="font-semibold">CarbonX AI Assistant</h3>
-                <p className="text-sm opacity-90">Ask me anything about CarbonX</p>
+                <h3 className="font-semibold">VerdiLedger AI Assistant</h3>
+                <p className="text-sm opacity-90">Ask me anything about VerdiLedger</p>
               </div>
             </div>
             <MessageCircle className="w-5 h-5" />
@@ -307,7 +307,7 @@ export default function Page() {
                     value={inputMessage}
                     onChange={(e) => setInputMessage(e.target.value)}
                     onKeyPress={handleKeyPress}
-                    placeholder="Ask me about CarbonX features, carbon trading, AI tools..."
+                    placeholder="Ask me about VerdiLedger features, carbon trading, AI tools..."
                     className="flex-1 px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-green-500"
                     disabled={isLoading}
                   />

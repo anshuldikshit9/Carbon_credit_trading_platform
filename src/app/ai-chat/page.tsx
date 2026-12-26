@@ -18,7 +18,7 @@ const SUGGESTIONS = [
   "How to implement sustainable practices in my business?",
   "What are the latest carbon pricing trends?",
   "How to track and report environmental impact?",
-  "Tell me about the CarbonX platform features.",
+  "Tell me about the VerdiLedger platform features.",
 ];
 
 export default function AIChatPage() {
@@ -27,7 +27,7 @@ export default function AIChatPage() {
       id: "1",
       type: "bot",
       content:
-        "Hello! I'm CarbonX AI — your sustainability assistant powered by Groq. Ask me anything about carbon footprints, carbon credit trading, sustainability strategies, or how to use CarbonX features.",
+        "Hello! I'm VerdiLedger AI — your sustainability assistant powered by Groq. Ask me anything about carbon footprints, carbon credit trading, sustainability strategies, or how to use VerdiLedger features.",
       timestamp: new Date(),
     },
   ]);
@@ -60,7 +60,7 @@ export default function AIChatPage() {
         body: JSON.stringify({
           message: content.trim(),
           session_id: sessionId,
-          context: "CarbonX AI Chat",
+          context: "VerdiLedger AI Chat",
         }),
       });
 
@@ -107,7 +107,7 @@ export default function AIChatPage() {
           </div>
           <div>
             <h1 className="text-xl font-bold text-zinc-100">
-              CarbonX AI Assistant
+              VerdiLedger AI Assistant
             </h1>
             <p className="text-zinc-500 text-xs">
               Powered by Groq ·{" "}

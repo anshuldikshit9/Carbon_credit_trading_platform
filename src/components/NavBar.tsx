@@ -34,7 +34,7 @@ export default function NavBar() {
 						<span className="absolute inset-0 rounded-md blur-sm bg-indigo-400/50" />
 						<span className="relative h-2 w-2 rounded-sm bg-white/95" />
 					</span>
-					<span className="font-semibold tracking-tight text-zinc-100">CarbonX</span>
+					<span className="font-semibold tracking-tight text-zinc-100">VerdiLedger</span>
 				</Link>
 
 				{/* Desktop Navigation */}
@@ -88,7 +88,7 @@ export default function NavBar() {
 
 					<div className="hidden sm:block">
 					{twClient ? (
-						<ConnectButton client={twClient} appMetadata={{ name: "CarbonX", url: "https://carbonx.local" }} />
+						<ConnectButton client={twClient} appMetadata={{ name: "VerdiLedger", url: "https://carbonx.local" }} />
 					) : (
 						<Link href="/demo" className="text-sm text-emerald-300">Hardhat demo</Link>
 					)}
@@ -167,7 +167,7 @@ export default function NavBar() {
 							onClick={() => setMobileMenuOpen(false)}
 							className="block px-3 py-2 rounded-lg text-zinc-300 hover:bg-zinc-800/60 transition-colors"
 						>
-							Why CarbonX
+							Why VerdiLedger
 						</Link>
 						<Link 
 							href="/dashboard" 

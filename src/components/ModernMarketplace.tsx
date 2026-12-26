@@ -129,7 +129,7 @@ export default function ModernMarketplace() {
     if (!window.ethereum) { alert('MetaMask not detected.'); return; }
     if (!newProject.name || !newProject.co2Tonnes) { alert('Project name and CO₂ tonnes are required.'); return; }
     setMinting(true);
-    setTxStatus({ type: 'pending', message: 'Connecting to CarbonX...' });
+    setTxStatus({ type: 'pending', message: 'Connecting to VerdiLedger...' });
     try {
       // Request accounts first (this connects the active MetaMask account)
       await (window as any).ethereum.request({ method: 'eth_requestAccounts' });

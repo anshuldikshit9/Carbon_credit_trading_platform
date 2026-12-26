@@ -78,7 +78,7 @@ export default function Home() {
           <div>
             <Reveal delay={150} className="flex flex-col items-center justify-center gap-4 pointer-events-auto">
               {twClient ? (
-                <ConnectButton client={twClient} appMetadata={{ name: "CarbonX", url: "https://carbonx.local" }} />
+                <ConnectButton client={twClient} appMetadata={{ name: "VerdiLedger", url: "https://carbonx.local" }} />
               ) : null}
               <div className="flex flex-wrap items-center justify-center gap-3 btn-row">
                 <CTA href="/wallet" label="Try demo wallet" />
@@ -118,7 +118,7 @@ export default function Home() {
   {/* How it works */}
     <section id="how-it-works" className="relative z-10 mx-auto max-w-7xl px-4 py-12 md:py-16">
         <Reveal className="text-center mb-10">
-          <h2 className="text-3xl md:text-5xl font-bold">How CarbonX works</h2>
+          <h2 className="text-3xl md:text-5xl font-bold">How VerdiLedger works</h2>
           <p className="text-zinc-600 dark:text-zinc-400 mt-3">Try a complete trading cycle without real money.</p>
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

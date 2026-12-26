@@ -4,7 +4,7 @@ export default function InfoPage({title, intro, sections, contact=false}: {
   title:string; intro:string; sections:string[][]; contact?:boolean;
 }) {
   return <article className="mx-auto max-w-3xl px-6 py-16 text-zinc-100">
-    <Link href="/" className="text-sm text-emerald-300">← CarbonX</Link>
+    <Link href="/" className="text-sm text-emerald-300">← VerdiLedger</Link>
     <h1 className="mt-8 text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
     <p className="mt-5 mb-10 text-lg leading-8 text-zinc-300">{intro}</p>
     {sections.map(([name,body])=><section key={name} className="border-t border-white/10 py-6">

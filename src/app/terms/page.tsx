@@ -1,9 +1,9 @@
 import InfoPage from "@/components/InfoPage";
 
-export const metadata = { title: "Demo terms | CarbonX" };
+export const metadata = { title: "Demo terms | VerdiLedger" };
 
 export default function Page() {
-  return <InfoPage title="Demo terms" intro="CarbonX is an educational simulation. No real funds or carbon credits are exchanged." sections={[
+  return <InfoPage title="Demo terms" intro="VerdiLedger is an educational simulation. No real funds or carbon credits are exchanged." sections={[
   [
     "Virtual balances",
     "CXC has no cash value. Prices are simulated and fees are deducted only from virtual balances. A retirement certificate records a demo action and carries no environmental claim."

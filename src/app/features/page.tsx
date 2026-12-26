@@ -165,7 +165,7 @@ export default function FeaturesPage() {
               </div>
               <div className="bg-zinc-900/30 border border-zinc-800 rounded-lg p-6">
                 <h3 className="text-zinc-100 font-semibold mb-2">Mobile App</h3>
-                <p className="text-zinc-400 text-sm">Take CarbonX with you wherever you go</p>
+                <p className="text-zinc-400 text-sm">Take VerdiLedger with you wherever you go</p>
               </div>
             </div>
           </div>

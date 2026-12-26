@@ -32,7 +32,7 @@ export default function WelcomeModal() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.8, opacity: 0 }}
           >
-            <h2 className="text-2xl font-bold mb-4">Welcome to CarbonX</h2>
+            <h2 className="text-2xl font-bold mb-4">Welcome to VerdiLedger</h2>
             <p className="text-gray-600 dark:text-gray-300 mb-6">
               Try trading with 10,000 virtual CXC. No wallet extension or payment required.
             </p>

@@ -25,7 +25,7 @@ export default function InAppAuth() {
   const [jwt, setJwt] = useState("");
   const [backendSecret, setBackendSecret] = useState("");
   const [authPayload, setAuthPayload] = useState("");
-  const [appName, setAppName] = useState("CarbonX");
+  const [appName, setAppName] = useState("VerdiLedger");
   const [iconUrl, setIconUrl] = useState("");
   const [hideKeyExport, setHideKeyExport] = useState(false);
   const [showToken, setShowToken] = useState<string | null>(null);

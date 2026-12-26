@@ -1,6 +1,6 @@
 import InfoPage from "@/components/InfoPage";
 
-export const metadata = { title: "Privacy | CarbonX" };
+export const metadata = { title: "Privacy | VerdiLedger" };
 
 export default function Page() {
   return <InfoPage title="Privacy" intro="Where your demo activity is saved and how to manage it." sections={[
